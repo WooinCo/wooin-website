@@ -69,7 +69,7 @@ export default function HeroSlider() {
   return (
     <section
       className="relative w-full overflow-hidden bg-gray-900"
-      style={{ height: "clamp(620px, 100vh, 1100px)" }}
+      style={{ height: "clamp(620px, 90vh, 1100px)" }}
     >
       {/* ── 배경 (이미지 or 비디오, 크로스페이드) ── */}
       {slides.map((slide, i) => (
@@ -168,7 +168,7 @@ export default function HeroSlider() {
           >
             <span
               className="text-xs font-black transition-colors duration-300"
-              style={{ color: i === current ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.3)" }}
+              style={{ color: i === current ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.55)" }}
             >
               {String(i + 1).padStart(2, "0")}
             </span>
@@ -176,7 +176,7 @@ export default function HeroSlider() {
               className="block h-px transition-all duration-500"
               style={{
                 width: i === current ? "2.5rem" : "1rem",
-                background: i === current ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.2)",
+                background: i === current ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.45)",
               }}
             />
           </button>
