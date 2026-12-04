@@ -81,7 +81,7 @@ export default function Home() {
         style={{ height: "clamp(520px, 86vh, 820px)" }}
       >
         {/* 왼쪽: 텍스트 패널 */}
-        <div className="hidden md:flex md:w-[44%] bg-sky flex-col justify-center px-10 lg:px-16 shrink-0 relative">
+        <div className="hidden md:flex md:w-[36%] bg-sky flex-col justify-center px-10 lg:px-16 shrink-0 relative">
           <p
             className="hero-fade text-[0.58rem] font-black tracking-[0.3em] text-navy/50 uppercase mb-7 flex items-center gap-3"
             style={{ animationDelay: "0.05s" }}
@@ -91,7 +91,7 @@ export default function Home() {
           </p>
 
           <h1
-            className="hero-fade font-serif font-black text-gray-900 leading-tight tracking-tight"
+            className="hero-fade font-black text-gray-900 leading-tight tracking-tight"
             style={{ animationDelay: "0.15s", fontSize: "clamp(1.7rem, 2.8vw, 2.8rem)" }}
           >
             내일을 짓는 기술,<br />
@@ -141,7 +141,7 @@ export default function Home() {
             <p className="text-[0.58rem] font-black tracking-[0.3em] text-white/50 uppercase mb-4">
               WOOIN CONSTRUCTION INDUSTRY
             </p>
-            <h1 className="font-serif font-black text-white leading-tight text-2xl">
+            <h1 className="font-black text-white leading-tight text-2xl">
               내일을 짓는 기술,<br />사람을 향한 우인(佑人)
             </h1>
             <Link
@@ -167,7 +167,7 @@ export default function Home() {
                 WHAT WE DO
               </p>
               <h2
-                className="font-serif font-black text-gray-900 tracking-tight leading-tight"
+                className="font-black text-gray-900 tracking-tight leading-tight"
                 style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}
               >
                 우인산업이 만드는<br />산업시설의 가치
@@ -241,7 +241,7 @@ export default function Home() {
                 OUR STRENGTH
               </p>
               <h2
-                className="font-serif font-black text-gray-900 tracking-tight leading-tight mb-10"
+                className="font-black text-gray-900 tracking-tight leading-tight mb-10"
                 style={{ fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)" }}
               >
                 현장을 아는 시공,<br />결과로 증명하는 신뢰
@@ -278,7 +278,7 @@ export default function Home() {
                 PROJECT
               </p>
               <h2
-                className="font-serif font-black text-gray-900 tracking-tight leading-tight"
+                className="font-black text-gray-900 tracking-tight leading-tight"
                 style={{ fontSize: "clamp(2rem, 3.5vw, 3.2rem)" }}
               >
                 시공실적
@@ -341,7 +341,7 @@ export default function Home() {
                   VIDEO
                 </p>
                 <h2
-                  className="font-serif font-black text-white tracking-tight leading-tight"
+                  className="font-black text-white tracking-tight leading-tight"
                   style={{ fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)" }}
                 >
                   영상으로 보는<br />우인산업
@@ -378,7 +378,7 @@ export default function Home() {
             {/* 왼쪽: 큰 텍스트 */}
             <div className="md:w-[55%]">
               <h2
-                className="font-serif font-black text-gray-900 tracking-tight leading-tight"
+                className="font-black text-gray-900 tracking-tight leading-tight"
                 style={{ fontSize: "clamp(1.8rem, 3.2vw, 3rem)" }}
               >
                 지붕과 외장의<br />전문 시공 파트너,<br />우인산업
