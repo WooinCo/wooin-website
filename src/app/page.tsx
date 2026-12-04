@@ -138,51 +138,45 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════
-          OUR STRENGTH — 강점
+          OUR STRENGTH — 강점 (풀블리드 배경)
       ═══════════════════════════════════════ */}
-      <section className="bg-mist py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
-          <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+      <section className="relative overflow-hidden py-24 md:py-36">
+        {/* 배경 드론샷 */}
+        <Image
+          src="/portfolio/평택-01.png"
+          alt=""
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        {/* 다크 오버레이 */}
+        <div className="absolute inset-0 bg-black/60" />
 
-            {/* 왼쪽: 사진 */}
-            <Reveal className="md:w-[45%] shrink-0">
-              <div className="relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
-                <Image
-                  src="/portfolio/1.png"
-                  alt="우인산업 시공현장"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 45vw"
-                />
-              </div>
-            </Reveal>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
+          <Reveal>
+            <p className="text-[0.6rem] font-black tracking-[0.3em] text-white/50 uppercase mb-5">
+              OUR STRENGTH
+            </p>
+            <h2
+              className="font-black text-white tracking-tight leading-tight mb-14"
+              style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)" }}
+            >
+              현장을 아는 시공,<br />결과로 증명하는 신뢰
+            </h2>
+          </Reveal>
 
-            {/* 오른쪽: 텍스트 */}
-            <Reveal delay={0.1} className="flex-1">
-              <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-5">
-                OUR STRENGTH
-              </p>
-              <h2
-                className="font-black text-gray-900 tracking-tight leading-tight mb-10"
-                style={{ fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)" }}
-              >
-                현장을 아는 시공,<br />결과로 증명하는 신뢰
-              </h2>
-
-              <div className="space-y-7">
-                {strengths.map((s) => (
-                  <div key={s.title} className="flex gap-5 items-start">
-                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-navy shrink-0 mt-0.5">
-                      {s.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-black text-gray-900 text-base">{s.title}</h3>
-                      <p className="text-gray-500 text-sm mt-1 leading-relaxed">{s.desc}</p>
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {strengths.map((s, i) => (
+              <Reveal key={s.title} delay={i * 0.1}>
+                <div className="flex flex-col gap-4 border border-white/20 bg-white/5 backdrop-blur-sm p-7 h-full">
+                  <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0">
+                    {s.icon}
                   </div>
-                ))}
-              </div>
-            </Reveal>
+                  <h3 className="font-black text-white text-base">{s.title}</h3>
+                  <p className="text-white/55 text-sm leading-relaxed">{s.desc}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
