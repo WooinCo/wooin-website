@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Header from "./Header";
 import FloatingCTA from "./FloatingCTA";
+import MobileCTABar from "./MobileCTABar";
 
 /**
  * 사이트 공통 헤더/풋터 래퍼.
@@ -31,6 +32,7 @@ export default function SiteChrome({
       <main className="flex-1">{children}</main>
       {footer}
       <FloatingCTA />
+      <MobileCTABar />
     </>
   );
 }

@@ -280,7 +280,7 @@ export default function Header() {
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 hover:scale-110 transition-all ${
                       transparent
                         ? "bg-white/20 hover:bg-white/35"
-                        : `bg-gray-400 ${s.hoverBg}`
+                        : `${s.bg} hover:opacity-85`
                     }`}
                   >
                     {s.icon}
@@ -308,25 +308,12 @@ export default function Header() {
             {/* 견적문의 CTA */}
             <Link
               href="/contact"
-              className={`flex items-center gap-1.5 px-6 py-3 rounded-full text-sm font-extrabold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all ${
+              className={`px-6 py-2.5 text-sm font-extrabold tracking-wide border-2 rounded-full transition-all ${
                 transparent
-                  ? "bg-white text-navy hover:bg-blue-50"
-                  : "bg-navy text-white hover:bg-navy-dark"
+                  ? "border-white/70 text-white hover:bg-white hover:text-navy"
+                  : "border-navy bg-navy text-white hover:bg-navy-dark"
               }`}
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-4 h-4 shrink-0"
-              >
-                <path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6h-4z" />
-                <path d="M14 3v6h6" />
-                <path d="M9 13h6M9 17h4" />
-              </svg>
               견적문의
             </Link>
           </div>

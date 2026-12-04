@@ -13,15 +13,20 @@ export default function FloatingCTA() {
   if (hidden) return null;
 
   return (
-    <Link
-      href="/contact"
-      aria-label="온라인 견적문의 바로가기"
-      className="fixed bottom-6 right-6 z-[60] flex items-center gap-2 pl-5 pr-4 py-4 rounded-full bg-navy text-white font-extrabold text-sm shadow-2xl shadow-navy/30 hover:bg-navy-dark hover:-translate-y-0.5 hover:shadow-navy/50 transition-all"
-    >
-      바로 견적문의
-      <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-base shrink-0">
-        →
-      </span>
-    </Link>
+    <div className="hidden lg:block fixed bottom-14 right-14 z-[60]">
+      <Link
+        href="/contact"
+        aria-label="온라인 견적문의 바로가기"
+        className="flex flex-col items-center justify-center w-24 h-24 rounded-2xl bg-navy text-white shadow-[0_12px_48px_rgba(28,49,119,0.55)] hover:bg-navy-dark hover:-translate-y-1.5 hover:shadow-[0_20px_56px_rgba(28,49,119,0.65)] transition-all duration-300"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 mb-1.5">
+          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+          <polyline points="13 2 13 9 20 9" />
+          <line x1="9" y1="13" x2="15" y2="13" />
+          <line x1="9" y1="17" x2="13" y2="17" />
+        </svg>
+        <span className="text-[0.65rem] font-black tracking-wide leading-tight text-center">무료<br/>견적</span>
+      </Link>
+    </div>
   );
 }
