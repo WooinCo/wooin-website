@@ -37,6 +37,7 @@ export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([null, null, null]);
 
   const goTo = useCallback((idx: number) => {
     setCurrent(idx);
@@ -46,13 +47,24 @@ export default function HeroSlider() {
     setCurrent((c) => (c + 1) % slides.length);
   }, []);
 
+  // 이미지 슬라이드만 타이머로 전환 — 비디오는 onEnded로 처리
   useEffect(() => {
     if (paused) return;
+    if (slides[current].video) return;
     timerRef.current = setTimeout(next, 5500);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, [current, paused, next]);
+
+  // 슬라이드 전환 시 해당 비디오 처음부터 재생
+  useEffect(() => {
+    const video = videoRefs.current[current];
+    if (video && slides[current].video) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  }, [current]);
 
   return (
     <section
@@ -71,11 +83,14 @@ export default function HeroSlider() {
             <video
               src={slide.video}
               autoPlay
-              loop
               muted
               playsInline
               className="w-full h-full object-cover object-center"
-              ref={(el) => { if (el) el.playbackRate = 0.4; }}
+              ref={(el) => {
+                videoRefs.current[i] = el;
+                if (el) el.playbackRate = i === 1 ? 0.25 : 0.4;
+              }}
+              onEnded={() => { if (!paused) next(); }}
             />
           ) : (
             <Image
