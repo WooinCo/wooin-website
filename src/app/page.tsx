@@ -43,59 +43,52 @@ export default function Home() {
   return (
     <div>
       {/* ─────────────────────────────────────────
-          히어로 — 타이포가 사진 뒤로 들어가는 레이어
+          히어로 — 풀스크린 시네마틱 + 거대 타이포
       ───────────────────────────────────────── */}
-      <section className="relative h-screen min-h-[640px] overflow-hidden bg-navy-dark">
+      <section className="relative h-screen min-h-[640px] overflow-hidden">
 
-        {/* 사진 레이어 — z-10, 오른쪽 절반 */}
-        {/* 텍스트(z-0)가 뒤로 사라지는 효과 */}
-        <div className="absolute inset-y-0 right-0 w-full md:w-[58%] z-10">
+        {/* 시네마틱 배경 (풀스크린) */}
+        <div className="absolute inset-0">
           <HeroBackdrop />
-          {/* 왼쪽 경계 그라디언트 — 텍스트와 사진을 자연스럽게 연결 */}
-          <div className="absolute inset-y-0 left-0 w-32 md:w-56 bg-gradient-to-r from-navy-dark to-transparent pointer-events-none" />
-          {/* 아래쪽 그라디언트 — 하단 텍스트 가독성 */}
-          <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-navy-dark/70 to-transparent pointer-events-none" />
-          {/* 전체 dim */}
-          <div className="absolute inset-0 bg-navy-dark/25 pointer-events-none" />
         </div>
 
-        {/* 모바일 전용 어두운 오버레이 */}
-        <div className="absolute inset-0 bg-navy-dark/60 md:hidden" />
+        {/* 그라디언트 오버레이 — 왼쪽/하단 무겁게, 오른쪽은 사진이 살짝 보임 */}
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/75 to-navy-dark/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-transparent to-navy-dark/40" />
 
-        {/* 타이포 레이어 — z-0, 텍스트가 사진 경계 너머로 뻗어 사라짐 */}
-        <div className="absolute inset-0 z-0 flex flex-col justify-end pb-16 md:pb-24 pl-6 sm:pl-10 lg:pl-16">
+        {/* 콘텐츠 — 화면 하단 왼쪽 */}
+        <div className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-24 px-6 sm:px-10 lg:px-16">
 
           <p
-            className="hero-fade text-[0.6rem] font-black tracking-[0.4em] text-blue-200/50 uppercase mb-6 md:mb-8"
+            className="hero-fade text-[0.6rem] font-black tracking-[0.4em] text-blue-200/50 uppercase mb-7"
             style={{ animationDelay: "0.05s" }}
           >
             판넬 · 지붕 · 강판공사 전문 &nbsp;·&nbsp; 경기도 평택
           </p>
 
-          {/* 메인 헤드라인 — 오른쪽으로 길게 뻗어 사진 뒤로 사라짐 */}
           <h1
-            className="hero-fade font-black text-white leading-[0.88] tracking-tighter whitespace-nowrap"
+            className="hero-fade font-black text-white leading-[0.88] tracking-tighter max-w-3xl"
             style={{
               animationDelay: "0.15s",
-              fontSize: "clamp(3.6rem, 10vw, 11.5rem)",
+              fontSize: "clamp(3.2rem, 8.5vw, 10rem)",
             }}
           >
             내일을 짓는<br />기술.
           </h1>
 
           <div
-            className="hero-fade flex items-center gap-6 mt-10 md:mt-12"
+            className="hero-fade flex flex-wrap items-center gap-4 mt-10 md:mt-12"
             style={{ animationDelay: "0.35s" }}
           >
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 px-7 py-3.5 bg-white text-navy font-black text-sm hover:bg-blue-50 transition-colors tracking-tight"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-white text-navy font-black text-sm hover:bg-blue-50 transition-colors tracking-tight"
             >
               무료 견적 문의 →
             </Link>
             <Link
               href="/business"
-              className="text-sm font-bold text-white/50 hover:text-white transition-colors border-b border-white/20 hover:border-white/60 pb-0.5"
+              className="text-sm font-bold text-white/55 hover:text-white transition-colors border-b border-white/25 hover:border-white/60 pb-0.5"
             >
               사업분야 보기
             </Link>
@@ -103,7 +96,7 @@ export default function Home() {
         </div>
 
         {/* 세로형 스크롤 인디케이터 */}
-        <div className="absolute right-6 bottom-10 z-20 hidden md:flex flex-col items-center gap-3">
+        <div className="absolute right-6 bottom-10 hidden md:flex flex-col items-center gap-3">
           <span
             className="text-[0.5rem] font-black tracking-[0.3em] text-white/25"
             style={{ writingMode: "vertical-rl" }}
