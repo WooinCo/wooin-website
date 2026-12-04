@@ -69,7 +69,7 @@ export default function HeroSlider() {
   return (
     <section
       className="relative w-full overflow-hidden bg-gray-900"
-      style={{ height: "clamp(620px, 90vh, 1100px)" }}
+      style={{ height: "clamp(620px, 100vh, 1100px)" }}
     >
       {/* ── 배경 (이미지 or 비디오, 크로스페이드) ── */}
       {slides.map((slide, i) => (
@@ -157,54 +157,44 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* ── 슬라이드 번호 — 오른쪽 세로 ── */}
-      <div className="absolute right-10 md:right-14 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-8 items-end">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            className="flex flex-col items-end gap-1.5 group cursor-pointer"
-            aria-label={`슬라이드 ${i + 1}`}
-          >
-            <span
-              className="text-xs font-black transition-colors duration-300"
-              style={{ color: i === current ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.55)" }}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span
-              className="block h-px transition-all duration-500"
-              style={{
-                width: i === current ? "2.5rem" : "1rem",
-                background: i === current ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.45)",
-              }}
-            />
-          </button>
-        ))}
-      </div>
+      {/* ── 하단 바: Pause + 슬라이드 인디케이터 ── */}
+      <div className="absolute bottom-10 left-8 md:left-16 lg:left-24 z-20 flex items-center gap-5">
+        {/* Pause / Play */}
+        <button
+          onClick={() => setPaused((p) => !p)}
+          className="flex items-center gap-2 text-white/50 hover:text-white transition-colors text-[0.65rem] font-bold tracking-widest uppercase shrink-0"
+          aria-label={paused ? "재생" : "일시정지"}
+        >
+          {paused ? (
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          ) : (
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" /></svg>
+          )}
+        </button>
 
-      {/* ── Pause / Play ── */}
-      <button
-        onClick={() => setPaused((p) => !p)}
-        className="absolute bottom-10 left-8 md:left-16 lg:left-24 z-20 flex items-center gap-2 text-white/40 hover:text-white transition-colors text-[0.65rem] font-bold tracking-widest uppercase"
-        aria-label={paused ? "재생" : "일시정지"}
-      >
-        {paused ? (
-          <>
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            PLAY
-          </>
-        ) : (
-          <>
-            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-            </svg>
-            PAUSE
-          </>
-        )}
-      </button>
+        {/* 구분선 */}
+        <span className="w-px h-3 bg-white/20" />
+
+        {/* 슬라이드 인디케이터 */}
+        <div className="flex items-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              aria-label={`슬라이드 ${i + 1}`}
+              className="group py-2"
+            >
+              <span
+                className="block h-[2px] rounded-full transition-all duration-500"
+                style={{
+                  width: i === current ? "2.5rem" : "1rem",
+                  background: i === current ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.35)",
+                }}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
