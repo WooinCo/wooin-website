@@ -13,13 +13,13 @@ const services = [
     href: "/newbuild",
   },
   {
-    img: "/portfolio/이화산업.png",
+    img: "/portfolio/amax.jpg",
     title: "증축·보수 리모델링",
     sub: "기존 시설의 확장, 성능 개선",
     href: "/remodel",
   },
   {
-    img: "/portfolio/평택-01.png",
+    img: "/portfolio/taerim.png",
     title: "태양광(솔라루프)",
     sub: "지붕을 활용한 태양광 설치",
     href: "/solar",

@@ -16,7 +16,7 @@ const slides: Slide[] = [
   {
     img: "/images/hero-slide-1.webp",
     label: "판넬 · 지붕 · 강판공사 전문",
-    title: "내일을 짓는 기술,\n우인(佑人)",
+    title: "내일을 짓는 기술,\n사람을 향한 우인",
     sub: "공장·창고·물류센터의 지붕과 외장 시공\n기획부터 시공까지, 공간의 가치를 높입니다.",
   },
   {
