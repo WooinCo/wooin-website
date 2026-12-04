@@ -65,9 +65,11 @@ const strengths = [
 
 /* ── 시공 사례 미리보기 ── */
 const projectPreviews = [
-  { img: "/portfolio/1.png",           title: "평택 신축공사",  location: "경기 평택" },
-  { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산" },
-  { img: "/portfolio/ansung-solar.png", title: "안성 솔라루프", location: "경기 안성" },
+  { img: "/portfolio/1.png",           title: "평택 신축공사",  location: "경기 평택", wide: true },
+  { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산", wide: false },
+  { img: "/portfolio/ansung-solar.png", title: "안성 솔라루프", location: "경기 안성", wide: false },
+  { img: "/portfolio/일진1.jpg",        title: "일진 신축공사", location: "경기도",    wide: false },
+  { img: "/portfolio/ls-cosmetics.jpg", title: "LS 증축공사",   location: "충청남도",  wide: false },
 ];
 
 export default function Home() {
@@ -217,12 +219,12 @@ export default function Home() {
                 <Reveal
                   key={item.img}
                   delay={i * 0.08}
-                  className={i === 0 ? "col-span-2" : "col-span-1"}
+                  className={item.wide ? "col-span-2" : "col-span-1"}
                 >
                   <Link
                     href="/portfolio"
                     className="group relative block overflow-hidden"
-                    style={{ aspectRatio: i === 0 ? "16/7" : "4/3" }}
+                    style={{ aspectRatio: item.wide ? "16/7" : "4/3" }}
                   >
                     <Image
                       src={item.img}
