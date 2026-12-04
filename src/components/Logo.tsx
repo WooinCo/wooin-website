@@ -15,8 +15,8 @@ export default function Logo({
       <Image
         src={light ? "/images/logo-white.png" : "/images/logo-navy.png"}
         alt="(주)우인산업 로고"
-        width={1183}
-        height={382}
+        width={1105}
+        height={493}
         className="h-14 w-auto"
         priority
       />

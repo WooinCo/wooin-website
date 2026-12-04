@@ -99,8 +99,8 @@ export default function LinkPage() {
               <Image
                 src="/images/logo-navy.png"
                 alt="(주)우인산업 로고"
-                width={1183}
-                height={382}
+                width={1105}
+                height={493}
                 className="w-full h-auto"
                 priority
               />

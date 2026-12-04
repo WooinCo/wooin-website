@@ -212,5 +212,5 @@ export const portfolioItems: PortfolioItem[] = [
 ];
 
 export const youtubeVideos: { id: string; title: string }[] = [
-  { id: 'FIkuBe-KMnw', title: '우인산업 회사 홍보영상' },
+  { id: 'pdJUpg7AOUs', title: '우인산업 회사 홍보영상' },
 ];
