@@ -1,231 +1,206 @@
 import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import HeroBackdrop from "@/components/HeroBackdrop";
 import { youtubeVideos } from "@/lib/portfolio-data";
 
+/* ── 사업분야 카드 ── */
 const services = [
   {
-    no: "01",
-    eng: "NEW CONSTRUCTION",
-    title: "신축공사",
-    desc: "신축 현장의 외벽·지붕 판넬 시공을 주력으로, 창호와 (현장에 따라) 철골 구조까지 담당합니다. 공장·창고·물류센터 등 산업용 건축물에 특화된 시공 경험을 보유합니다.",
     img: "/portfolio/ls-cosmetics.jpg",
+    title: "신축공사",
+    sub: "공장·창고·물류센터 신축 시공",
     href: "/newbuild",
   },
   {
-    no: "02",
-    eng: "EXTENSION, REPAIR & REMODELING",
-    title: "증축·보수·리모델링",
-    desc: "운영 중인 건물의 증축·리모델링과 노후 지붕·외벽의 누수·부식 보수까지, 현장을 정확히 진단하고 최적의 솔루션으로 되살립니다.",
     img: "/portfolio/hwaseong-daeseok-after.jpg",
+    title: "증축·보수 리모델링",
+    sub: "기존 시설의 확장, 성능 개선",
     href: "/remodel",
   },
   {
-    no: "03",
-    eng: "SOLAR ROOF",
-    title: "태양광(솔라루프)",
-    desc: "지붕 방수와 태양광 발전을 하나로 해결하는 우인솔라루프 WP-sr330. 볼트리스 구조로 누수를 원천 차단합니다.",
     img: "/portfolio/pyeongtaek-solar.png",
+    title: "태양광(솔라루프)",
+    sub: "지붕을 활용한 태양광 설치",
     href: "/solar",
+  },
+  {
+    img: "/images/solar/hero-main.png",
+    title: "제품소개",
+    sub: "지붕·외장재 솔루션 안내",
+    href: "/products",
   },
 ];
 
-const portfolioPreviews = [
-  { img: "/portfolio/1.png",           title: "평택 신축공사",    location: "경기 평택" },
+/* ── 강점 ── */
+const strengths = [
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+      </svg>
+    ),
+    title: "현장 맞춤 설계",
+    desc: "용도와 환경에 맞춘 최적의 시공 계획",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3" />
+      </svg>
+    ),
+    title: "검증된 시공 경험",
+    desc: "다양한 규모의 산업시설 시공 노하우",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-6 h-6">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+      </svg>
+    ),
+    title: "책임 있는 시공 관리",
+    desc: "만전·품질·일정까지 끝까지 책임지는 시공",
+  },
+];
+
+/* ── 시공 사례 미리보기 ── */
+const projectPreviews = [
+  { img: "/portfolio/1.png",           title: "평택 신축공사",  location: "경기 평택" },
   { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산" },
-  { img: "/portfolio/ansung-solar.png", title: "안성 솔라루프",    location: "경기 안성" },
-  { img: "/portfolio/wonju-after.png",  title: "원주 신축공사",    location: "강원 원주" },
-  { img: "/portfolio/taerim.png",       title: "마산 솔라루프",    location: "경남 마산" },
+  { img: "/portfolio/ansung-solar.png", title: "안성 솔라루프", location: "경기 안성" },
 ];
 
 export default function Home() {
   return (
     <div>
-      {/* ─────────────────────────────────────────
-          히어로 — 풀스크린 시네마틱 + 거대 타이포
-      ───────────────────────────────────────── */}
-      <section className="relative h-screen min-h-[640px] overflow-hidden">
 
-        {/* 시네마틱 배경 (풀스크린) */}
-        <div className="absolute inset-0">
-          <HeroBackdrop />
+      {/* ═══════════════════════════════════════
+          히어로 — 왼쪽 라이트, 오른쪽 사진
+      ═══════════════════════════════════════ */}
+      <section className="relative overflow-hidden" style={{ height: "clamp(520px, 85vh, 820px)" }}>
+
+        {/* 오른쪽: 시공 사진 */}
+        <div className="absolute inset-y-0 right-0 w-full md:w-[60%]">
+          <Image
+            src="/images/hero-future.jpg"
+            alt="우인산업 시공현장"
+            fill
+            priority
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 60vw"
+          />
+          {/* 모바일용 오버레이 */}
+          <div className="absolute inset-0 bg-sky/80 md:hidden" />
+          {/* 데스크톱: 왼쪽 경계 블렌드 */}
+          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-sky to-transparent hidden md:block" />
         </div>
 
-        {/* 그라디언트 오버레이 — 왼쪽/하단 무겁게, 오른쪽은 사진이 살짝 보임 */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/75 to-navy-dark/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-transparent to-navy-dark/40" />
-
-        {/* 콘텐츠 — 화면 하단 왼쪽 */}
-        <div className="absolute inset-0 flex flex-col justify-end pb-16 md:pb-24 px-6 sm:px-10 lg:px-16">
+        {/* 왼쪽: 텍스트 */}
+        <div className="absolute inset-y-0 left-0 w-full md:w-[46%] bg-sky flex flex-col justify-center px-6 sm:px-10 lg:px-16 relative z-10">
 
           <p
-            className="hero-fade text-[0.6rem] font-black tracking-[0.4em] text-blue-200/50 uppercase mb-7"
+            className="hero-fade text-[0.6rem] font-black tracking-[0.3em] text-navy/60 uppercase mb-7 flex items-center gap-3"
             style={{ animationDelay: "0.05s" }}
           >
-            판넬 · 지붕 · 강판공사 전문 &nbsp;·&nbsp; 경기도 평택
+            WOOIN CONSTRUCTION INDUSTRY
+            <span className="flex-1 h-px bg-navy/20 max-w-[60px]" />
           </p>
 
           <h1
-            className="hero-fade font-black text-white leading-[0.88] tracking-tighter max-w-3xl"
+            className="hero-fade font-serif font-black text-gray-900 leading-tight tracking-tight"
             style={{
               animationDelay: "0.15s",
-              fontSize: "clamp(3.2rem, 8.5vw, 10rem)",
+              fontSize: "clamp(1.8rem, 3.2vw, 3rem)",
             }}
           >
-            내일을 짓는<br />기술.
+            내일을 짓는 기술,<br />
+            사람을 향한 우인(佑人)
           </h1>
 
-          <div
-            className="hero-fade flex flex-wrap items-center gap-4 mt-10 md:mt-12"
-            style={{ animationDelay: "0.35s" }}
+          <p
+            className="hero-fade text-gray-500 text-sm leading-relaxed mt-5 max-w-sm"
+            style={{ animationDelay: "0.28s" }}
           >
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-white text-navy font-black text-sm hover:bg-blue-50 transition-colors tracking-tight"
-            >
-              무료 견적 문의 →
-            </Link>
+            공장, 창고, 물류센터의 지붕과 외장 시공<br />
+            기획부터 시공까지, 공간의 가치를 높입니다.
+          </p>
+
+          <div
+            className="hero-fade mt-8"
+            style={{ animationDelay: "0.4s" }}
+          >
             <Link
               href="/business"
-              className="text-sm font-bold text-white/55 hover:text-white transition-colors border-b border-white/25 hover:border-white/60 pb-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-navy text-navy font-bold text-sm hover:bg-navy hover:text-white transition-colors"
             >
-              사업분야 보기
+              사업영역 바로가기 →
             </Link>
           </div>
-        </div>
 
-        {/* 세로형 스크롤 인디케이터 */}
-        <div className="absolute right-6 bottom-10 hidden md:flex flex-col items-center gap-3">
-          <span
-            className="text-[0.5rem] font-black tracking-[0.3em] text-white/25"
-            style={{ writingMode: "vertical-rl" }}
+          {/* 슬라이드 인디케이터 (정적) */}
+          <div
+            className="hero-fade absolute bottom-8 left-6 sm:left-10 lg:left-16 flex items-center gap-3"
+            style={{ animationDelay: "0.5s" }}
           >
-            SCROLL DOWN
-          </span>
-          <span className="w-px h-14 bg-gradient-to-b from-white/25 to-transparent" />
+            <span className="text-xs font-black text-navy">01</span>
+            <span className="w-14 h-px bg-navy/30" />
+            <span className="text-xs text-gray-400">03</span>
+          </div>
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────
-          사업분야 — 풀 블리드 에디토리얼 로우
-      ───────────────────────────────────────── */}
-      <section className="bg-white overflow-hidden">
-        {services.map((service, i) => (
-          <Reveal key={service.no}>
-            <div
-              className={`relative flex flex-col ${
-                i % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"
-              }`}
-              style={{ minHeight: "clamp(420px, 68vh, 820px)" }}
-            >
-              {/* 텍스트 패널 */}
-              <div className="relative md:w-[42%] flex flex-col justify-center px-8 py-16 md:px-14 lg:px-20 overflow-hidden">
+      {/* ═══════════════════════════════════════
+          WHAT WE DO — 사업분야
+      ═══════════════════════════════════════ */}
+      <section className="py-20 md:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
 
-                {/* 거대한 장식 숫자 — 뒤로 깔림, 열 왼쪽 경계에서 잘림 */}
-                <span
-                  className="absolute select-none pointer-events-none font-black leading-none text-gray-100"
-                  aria-hidden="true"
-                  style={{
-                    fontSize: "clamp(10rem, 22vw, 26rem)",
-                    left: i % 2 === 1 ? "auto" : "-0.1em",
-                    right: i % 2 === 1 ? "-0.1em" : "auto",
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    zIndex: 0,
-                  }}
-                >
-                  {service.no}
-                </span>
-
-                <div className="relative z-10">
-                  <p className="text-[0.6rem] font-black tracking-[0.35em] text-navy uppercase mb-5">
-                    {service.eng}
-                  </p>
-                  <h2
-                    className="font-black text-gray-900 tracking-tighter leading-[1.0]"
-                    style={{ fontSize: "clamp(2rem, 4.5vw, 3.8rem)" }}
-                  >
-                    {service.title}
-                  </h2>
-                  <p className="mt-5 text-gray-500 leading-relaxed text-sm max-w-sm">
-                    {service.desc}
-                  </p>
-                  <Link
-                    href={service.href}
-                    className="inline-flex items-center gap-2 mt-10 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all tracking-tight"
-                  >
-                    자세히 보기 →
-                  </Link>
-                </div>
-              </div>
-
-              {/* 사진 패널 — 엣지 투 엣지, 테두리 없음 */}
-              <div className="md:w-[58%] relative min-h-[280px] md:min-h-0">
-                <Image
-                  src={service.img}
-                  alt={service.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 58vw"
-                />
-              </div>
-            </div>
-
-            {/* 구분선 */}
-            {i < services.length - 1 && (
-              <div className="h-px bg-gray-100 mx-0" />
-            )}
-          </Reveal>
-        ))}
-      </section>
-
-      {/* ─────────────────────────────────────────
-          포트폴리오 — 비대칭 에디토리얼 그리드
-      ───────────────────────────────────────── */}
-      <section className="py-24 md:py-36 bg-white border-t border-gray-100">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
-
-          <Reveal className="flex items-end justify-between mb-10 md:mb-14">
-            <div>
-              <p className="text-[0.6rem] font-black tracking-[0.4em] text-navy uppercase mb-4">
-                Portfolio
+          {/* 섹션 헤더 */}
+          <Reveal className="flex flex-col md:flex-row gap-8 md:gap-16 mb-12">
+            <div className="md:w-1/2">
+              <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-5">
+                WHAT WE DO
               </p>
               <h2
-                className="font-black text-gray-900 tracking-tighter leading-tight"
-                style={{ fontSize: "clamp(2.4rem, 5vw, 4.5rem)" }}
+                className="font-serif font-black text-gray-900 tracking-tight leading-tight"
+                style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}
               >
-                시공 사례
+                우인산업이 만드는<br />산업시설의 가치
               </h2>
             </div>
-            <Link
-              href="/portfolio"
-              className="text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 shrink-0 mb-2 tracking-tight"
-            >
-              전체 보기 →
-            </Link>
+            <div className="md:w-1/2 flex items-end">
+              <p className="text-gray-500 text-sm leading-relaxed">
+                공장·창고·물류센터의 신축부터 증축·보수·리모델링,<br className="hidden md:block" />
+                태양광 지붕 시공까지 현장에 맞는 최적의 솔루션을 제공합니다.
+              </p>
+            </div>
           </Reveal>
 
-          {/* 균일 비율 3열 그리드 — 모든 이미지 4:3 크롭 */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5">
-            {portfolioPreviews.map((item, i) => (
-              <Reveal key={item.img} delay={i * 0.06}>
+          {/* 4개 서비스 카드 */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {services.map((service, i) => (
+              <Reveal key={service.title} delay={i * 0.08}>
                 <Link
-                  href="/portfolio"
+                  href={service.href}
                   className="group relative block overflow-hidden"
-                  style={{ aspectRatio: "4/3" }}
+                  style={{ aspectRatio: "3/4" }}
                 >
                   <Image
-                    src={item.img}
-                    alt={item.title}
+                    src={service.img}
+                    alt={service.title}
                     fill
-                    className="object-cover group-hover:scale-[1.04] transition-transform duration-700"
-                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-[1.05] transition-transform duration-700"
+                    sizes="(max-width: 768px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/50 transition-colors duration-400" />
-                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                    <p className="text-white font-black text-sm">{item.title}</p>
-                    <p className="text-white/60 text-xs mt-0.5">{item.location}</p>
+                  {/* 하단 그라디언트 오버레이 */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy-dark/20 to-transparent" />
+                  {/* 텍스트 */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5">
+                    <h3 className="text-white font-black text-sm md:text-base leading-tight">
+                      {service.title}
+                    </h3>
+                    <p className="text-white/60 text-xs mt-1 leading-snug">
+                      {service.sub} →
+                    </p>
                   </div>
                 </Link>
               </Reveal>
@@ -234,72 +209,200 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─────────────────────────────────────────
-          YouTube — 미니멀, 와이드
-      ───────────────────────────────────────── */}
-      {youtubeVideos.length > 0 && (
-        <section className="py-24 md:py-32 bg-mist">
-          <div className="max-w-5xl mx-auto px-4 sm:px-8">
-            <Reveal className="mb-10">
-              <p className="text-[0.6rem] font-black tracking-[0.4em] text-navy uppercase mb-4">
-                Film
-              </p>
-              <h2
-                className="font-black text-gray-900 tracking-tighter"
-                style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
-              >
-                우인산업 소개
-              </h2>
-            </Reveal>
-            <Reveal>
-              <div className="aspect-video overflow-hidden shadow-2xl">
-                <iframe
-                  src={`https://www.youtube.com/embed/${youtubeVideos[0].id}`}
-                  title={youtubeVideos[0].title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                  allowFullScreen
-                  className="w-full h-full"
+      {/* ═══════════════════════════════════════
+          OUR STRENGTH — 강점
+      ═══════════════════════════════════════ */}
+      <section className="bg-mist py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
+          <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+
+            {/* 왼쪽: 사진 */}
+            <Reveal className="md:w-[45%] shrink-0">
+              <div className="relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
+                <Image
+                  src="/portfolio/1.png"
+                  alt="우인산업 시공현장"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 45vw"
                 />
               </div>
             </Reveal>
+
+            {/* 오른쪽: 텍스트 */}
+            <Reveal delay={0.1} className="flex-1">
+              <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-5">
+                OUR STRENGTH
+              </p>
+              <h2
+                className="font-serif font-black text-gray-900 tracking-tight leading-tight mb-10"
+                style={{ fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)" }}
+              >
+                현장을 아는 시공,<br />결과로 증명하는 신뢰
+              </h2>
+
+              <div className="space-y-7">
+                {strengths.map((s) => (
+                  <div key={s.title} className="flex gap-5 items-start">
+                    <div className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-navy shrink-0 mt-0.5">
+                      {s.icon}
+                    </div>
+                    <div>
+                      <h3 className="font-black text-gray-900 text-base">{s.title}</h3>
+                      <p className="text-gray-500 text-sm mt-1 leading-relaxed">{s.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          PROJECT — 시공실적
+      ═══════════════════════════════════════ */}
+      <section className="py-20 md:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
+          <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-start">
+
+            {/* 왼쪽: 텍스트 */}
+            <Reveal className="md:w-[36%] shrink-0 md:pt-4">
+              <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-5">
+                PROJECT
+              </p>
+              <h2
+                className="font-serif font-black text-gray-900 tracking-tight leading-tight"
+                style={{ fontSize: "clamp(2rem, 3.5vw, 3.2rem)" }}
+              >
+                시공실적
+              </h2>
+              <p className="text-gray-500 text-sm leading-relaxed mt-5">
+                다양한 산업 현장에서<br />
+                확인된 우인산업의 시공 사례입니다.
+              </p>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-2 mt-8 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all"
+              >
+                전체 포트폴리오 보기 →
+              </Link>
+            </Reveal>
+
+            {/* 오른쪽: 사진 그리드 */}
+            <div className="flex-1 grid grid-cols-2 gap-3">
+              {projectPreviews.map((item, i) => (
+                <Reveal
+                  key={item.img}
+                  delay={i * 0.08}
+                  className={i === 0 ? "col-span-2" : "col-span-1"}
+                >
+                  <Link
+                    href="/portfolio"
+                    className="group relative block overflow-hidden"
+                    style={{ aspectRatio: i === 0 ? "16/7" : "4/3" }}
+                  >
+                    <Image
+                      src={item.img}
+                      alt={item.title}
+                      fill
+                      className="object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                      sizes="(max-width: 768px) 100vw, 35vw"
+                    />
+                    <div className="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/40 transition-colors duration-400" />
+                    <div className="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <p className="text-white font-black text-xs">{item.title}</p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          VIDEO
+      ═══════════════════════════════════════ */}
+      {youtubeVideos.length > 0 && (
+        <section className="bg-navy-dark py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
+            <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+
+              {/* 왼쪽: 텍스트 */}
+              <Reveal className="md:w-[36%] shrink-0">
+                <p className="text-[0.6rem] font-black tracking-[0.3em] text-blue-300/60 uppercase mb-5">
+                  VIDEO
+                </p>
+                <h2
+                  className="font-serif font-black text-white tracking-tight leading-tight"
+                  style={{ fontSize: "clamp(1.6rem, 2.8vw, 2.6rem)" }}
+                >
+                  영상으로 보는<br />우인산업
+                </h2>
+                <p className="text-blue-100/50 text-sm mt-4">
+                  현장의 모습을 영상으로 확인해 보세요.
+                </p>
+              </Reveal>
+
+              {/* 오른쪽: 유튜브 */}
+              <Reveal delay={0.1} className="flex-1 w-full">
+                <div className="aspect-video overflow-hidden shadow-2xl">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${youtubeVideos[0].id}`}
+                    title={youtubeVideos[0].title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                    allowFullScreen
+                    className="w-full h-full"
+                  />
+                </div>
+              </Reveal>
+            </div>
           </div>
         </section>
       )}
 
-      {/* ─────────────────────────────────────────
-          CTA — 풀 블리드, 거대 타이포
-      ───────────────────────────────────────── */}
-      <section className="bg-navy-dark py-32 md:py-44 overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-          <Reveal>
-            <h2
-              className="font-black text-white tracking-tighter leading-[0.88]"
-              style={{ fontSize: "clamp(2.8rem, 7.5vw, 9rem)" }}
-            >
-              어떤 현장이든,
-              <br />
-              우인산업이
-              <br />
-              함께합니다.
-            </h2>
+      {/* ═══════════════════════════════════════
+          CTA — 2단 레이아웃
+      ═══════════════════════════════════════ */}
+      <section className="py-20 md:py-28 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
+          <Reveal className="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
 
-            <div className="flex flex-col sm:flex-row gap-4 mt-14">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 px-10 py-5 bg-white text-navy font-black text-sm hover:bg-blue-50 transition-colors tracking-tight"
+            {/* 왼쪽: 큰 텍스트 */}
+            <div className="md:w-[55%]">
+              <h2
+                className="font-serif font-black text-gray-900 tracking-tight leading-tight"
+                style={{ fontSize: "clamp(1.8rem, 3.2vw, 3rem)" }}
               >
-                무료 견적 문의하기 →
-              </Link>
-              <a
-                href="tel:031-662-7890"
-                className="inline-flex items-center gap-3 px-10 py-5 border border-white/20 text-white font-bold text-sm hover:bg-white/10 transition-colors"
-              >
-                031-662-7890
-              </a>
+                지붕과 외장의<br />전문 시공 파트너,<br />우인산업
+              </h2>
+            </div>
+
+            {/* 오른쪽: 설명 + 버튼 */}
+            <div className="flex-1">
+              <p className="text-gray-500 text-sm leading-relaxed mb-8">
+                프로젝트에 맞는<br />맞춤 견적을 받아보세요.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-navy text-white font-black text-sm hover:bg-navy-dark transition-colors"
+                >
+                  무료 견적문의 →
+                </Link>
+                <a
+                  href="tel:031-662-7890"
+                  className="inline-flex items-center gap-2 px-8 py-4 border border-gray-200 text-gray-700 font-bold text-sm hover:border-navy hover:text-navy transition-colors"
+                >
+                  031-662-7890
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
       </section>
+
     </div>
   );
 }
