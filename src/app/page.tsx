@@ -143,7 +143,7 @@ export default function Home() {
       <section className="relative overflow-hidden py-24 md:py-36">
         {/* 배경 드론샷 */}
         <Image
-          src="/portfolio/평택-01.png"
+          src="/images/strength-bg.jpg"
           alt=""
           fill
           className="object-cover object-center"
