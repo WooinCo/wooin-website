@@ -7,19 +7,19 @@ import { youtubeVideos } from "@/lib/portfolio-data";
 /* ── 사업분야 카드 ── */
 const services = [
   {
-    img: "/portfolio/ls-cosmetics.jpg",
+    img: "/portfolio/일진1.jpg",
     title: "신축공사",
     sub: "공장·창고·물류센터 신축 시공",
     href: "/newbuild",
   },
   {
-    img: "/portfolio/hwaseong-daeseok-after.jpg",
+    img: "/portfolio/이화산업.png",
     title: "증축·보수 리모델링",
     sub: "기존 시설의 확장, 성능 개선",
     href: "/remodel",
   },
   {
-    img: "/portfolio/pyeongtaek-solar.png",
+    img: "/portfolio/평택-01.png",
     title: "태양광(솔라루프)",
     sub: "지붕을 활용한 태양광 설치",
     href: "/solar",
