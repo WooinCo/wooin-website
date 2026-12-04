@@ -26,7 +26,7 @@ const slides: Slide[] = [
     sub: "현장을 아는 경험으로 최적의 시공 계획을 제시합니다.",
   },
   {
-    img: "/images/hero-slide-3.jpg",
+    video: "/images/hero-video-2.mp4",
     label: "태양광(솔라루프)",
     title: "지붕 위의 태양광,\n새로운 가능성",
     sub: "지붕재를 활용한 태양광 시스템 통합 시공.",
