@@ -13,7 +13,7 @@ export default function FloatingCTA() {
   if (hidden) return null;
 
   return (
-    <div className="fixed bottom-14 right-14 z-[60]">
+    <div className="hidden lg:block fixed bottom-14 right-14 z-[60]">
       <Link
         href="/contact"
         aria-label="온라인 견적문의 바로가기"
