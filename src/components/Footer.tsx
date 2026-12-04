@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "./Logo";
+import Image from "next/image";
 
 const sitemap = [
   { href: "/about", label: "회사소개" },
@@ -50,7 +50,17 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* 회사 정보 */}
           <div className="md:col-span-5">
-            <Logo light />
+            {/* 로고: 이미지 내부 여백 왼쪽 크롭 → 텍스트와 왼쪽 정렬 */}
+            <div className="overflow-hidden" style={{ height: "112px", width: "160px" }}>
+              <Image
+                src="/images/logo-white.png"
+                alt="(주)우인산업 로고"
+                width={1105}
+                height={493}
+                style={{ height: "112px", width: "auto", marginLeft: "-53px", maxWidth: "none" }}
+                priority
+              />
+            </div>
             <p className="text-blue-200/70 text-sm mt-5 leading-relaxed">
               내일을 짓는 기술, 사람을 향한 우인(佑人).
               <br />
