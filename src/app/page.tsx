@@ -170,7 +170,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {strengths.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.1}>
-                <div className="flex flex-col gap-4 border border-white/20 bg-white/5 backdrop-blur-sm p-7 h-full">
+                <div className="flex flex-col gap-4 border border-white/40 bg-white/15 backdrop-blur-sm p-7 h-full">
                   <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white shrink-0">
                     {s.icon}
                   </div>

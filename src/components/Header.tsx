@@ -280,7 +280,7 @@ export default function Header() {
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 hover:scale-110 transition-all ${
                       transparent
                         ? "bg-white/20 hover:bg-white/35"
-                        : `bg-gray-400 ${s.hoverBg}`
+                        : `${s.bg} hover:opacity-85`
                     }`}
                   >
                     {s.icon}
