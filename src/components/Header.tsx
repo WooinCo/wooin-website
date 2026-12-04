@@ -308,10 +308,10 @@ export default function Header() {
             {/* 견적문의 CTA */}
             <Link
               href="/contact"
-              className={`px-6 py-3 text-sm font-extrabold tracking-wide transition-all ${
+              className={`px-6 py-2.5 text-sm font-extrabold tracking-wide border-2 transition-all ${
                 transparent
-                  ? "bg-white text-navy hover:bg-blue-50"
-                  : "bg-navy text-white hover:bg-navy-dark"
+                  ? "border-white/70 text-white hover:bg-white hover:text-navy"
+                  : "border-navy bg-navy text-white hover:bg-navy-dark"
               }`}
             >
               견적문의
