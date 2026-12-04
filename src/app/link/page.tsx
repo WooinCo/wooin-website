@@ -191,9 +191,17 @@ export default function LinkPage() {
           </div>
 
           {/* 푸터 */}
-          <p className="mt-8 text-center text-xs text-gray-400">
-            © (주)우인산업 WOOIN Construction Industry
-          </p>
+          <div className="mt-8 flex flex-col items-center gap-1.5">
+            <p className="text-center text-xs text-gray-400">
+              © (주)우인산업 WOOIN Construction Industry
+            </p>
+            <a
+              href="/privacy"
+              className="text-xs text-gray-400 underline underline-offset-2 hover:text-gray-600 transition-colors"
+            >
+              개인정보처리방침
+            </a>
+          </div>
         </div>
         </div>
       </div>
