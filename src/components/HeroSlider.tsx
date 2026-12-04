@@ -4,7 +4,15 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const slides = [
+type Slide = {
+  img?: string;
+  video?: string;
+  label: string;
+  title: string;
+  sub: string;
+};
+
+const slides: Slide[] = [
   {
     img: "/images/hero-slide-1.webp",
     label: "판넬 · 지붕 · 강판공사 전문",
@@ -12,7 +20,7 @@ const slides = [
     sub: "공장·창고·물류센터의 지붕과 외장 시공\n기획부터 시공까지, 공간의 가치를 높입니다.",
   },
   {
-    img: "/images/hero-slide-2.jpg",
+    video: "/images/hero-video.mp4",
     label: "신축 · 증축 · 리모델링",
     title: "규모와 용도에 맞는\n최적의 솔루션",
     sub: "현장을 아는 경험으로 최적의 시공 계획을 제시합니다.",
@@ -51,7 +59,7 @@ export default function HeroSlider() {
       className="relative w-full overflow-hidden bg-gray-900"
       style={{ height: "clamp(620px, 100vh, 1100px)" }}
     >
-      {/* ── 배경 이미지 (크로스페이드) ── */}
+      {/* ── 배경 (이미지 or 비디오, 크로스페이드) ── */}
       {slides.map((slide, i) => (
         <div
           key={i}
@@ -59,14 +67,25 @@ export default function HeroSlider() {
           style={{ opacity: i === current ? 1 : 0 }}
           aria-hidden={i !== current}
         >
-          <Image
-            src={slide.img}
-            alt=""
-            fill
-            priority={i === 0}
-            className="object-cover object-center"
-            sizes="100vw"
-          />
+          {slide.video ? (
+            <video
+              src={slide.video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover object-center"
+            />
+          ) : (
+            <Image
+              src={slide.img!}
+              alt=""
+              fill
+              priority={i === 0}
+              className="object-cover object-center"
+              sizes="100vw"
+            />
+          )}
         </div>
       ))}
 
