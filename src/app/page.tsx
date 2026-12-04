@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import HeroSlider from "@/components/HeroSlider";
 import { youtubeVideos } from "@/lib/portfolio-data";
 
 /* ── 사업분야 카드 ── */
@@ -73,86 +74,7 @@ export default function Home() {
   return (
     <div>
 
-      {/* ═══════════════════════════════════════
-          히어로 — 왼쪽 라이트, 오른쪽 사진
-      ═══════════════════════════════════════ */}
-      <section
-        className="flex overflow-hidden"
-        style={{ height: "clamp(520px, 86vh, 820px)" }}
-      >
-        {/* 왼쪽: 텍스트 패널 */}
-        <div className="hidden md:flex md:w-[36%] bg-sky flex-col justify-center px-10 lg:px-16 shrink-0 relative">
-          <p
-            className="hero-fade text-[0.58rem] font-black tracking-[0.3em] text-navy/50 uppercase mb-7 flex items-center gap-3"
-            style={{ animationDelay: "0.05s" }}
-          >
-            WOOIN CONSTRUCTION INDUSTRY
-            <span className="w-10 h-px bg-navy/25" />
-          </p>
-
-          <h1
-            className="hero-fade font-black text-gray-900 leading-tight tracking-tight"
-            style={{ animationDelay: "0.15s", fontSize: "clamp(1.7rem, 2.8vw, 2.8rem)" }}
-          >
-            내일을 짓는 기술,<br />
-            사람을 향한 우인(佑人)
-          </h1>
-
-          <p
-            className="hero-fade text-gray-500 text-sm leading-relaxed mt-5"
-            style={{ animationDelay: "0.27s" }}
-          >
-            공장, 창고, 물류센터의 지붕과 외장 시공<br />
-            기획부터 시공까지, 공간의 가치를 높입니다.
-          </p>
-
-          <div className="hero-fade mt-8" style={{ animationDelay: "0.38s" }}>
-            <Link
-              href="/business"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-navy text-navy font-bold text-sm hover:bg-navy hover:text-white transition-colors"
-            >
-              사업영역 바로가기 →
-            </Link>
-          </div>
-
-          {/* 슬라이드 인디케이터 */}
-          <div
-            className="hero-fade absolute bottom-8 left-10 lg:left-16 flex items-center gap-3"
-            style={{ animationDelay: "0.48s" }}
-          >
-            <span className="text-xs font-black text-navy">01</span>
-            <span className="w-12 h-px bg-navy/30" />
-            <span className="text-xs text-gray-400">03</span>
-          </div>
-        </div>
-
-        {/* 오른쪽: 사진 (모바일에서 풀스크린) */}
-        <div className="flex-1 relative">
-          <Image
-            src="/images/hero-panel.webp"
-            alt="우인산업 판넬 시공현장"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="(max-width: 768px) 100vw, 56vw"
-          />
-          {/* 모바일 오버레이 + 텍스트 */}
-          <div className="absolute inset-0 bg-navy-dark/60 flex flex-col justify-end p-6 md:hidden">
-            <p className="text-[0.58rem] font-black tracking-[0.3em] text-white/50 uppercase mb-4">
-              WOOIN CONSTRUCTION INDUSTRY
-            </p>
-            <h1 className="font-black text-white leading-tight text-2xl">
-              내일을 짓는 기술,<br />사람을 향한 우인(佑人)
-            </h1>
-            <Link
-              href="/business"
-              className="inline-flex items-center gap-2 mt-6 px-5 py-3 border border-white text-white font-bold text-sm w-fit"
-            >
-              사업영역 바로가기 →
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
       {/* ═══════════════════════════════════════
           WHAT WE DO — 사업분야
