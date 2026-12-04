@@ -7,13 +7,13 @@ import { youtubeVideos } from "@/lib/portfolio-data";
 /* ── 사업분야 카드 ── */
 const services = [
   {
-    img: "/portfolio/일진1.jpg",
+    img: "/portfolio/mokdong.png",
     title: "신축공사",
     sub: "공장·창고·물류센터 신축 시공",
     href: "/newbuild",
   },
   {
-    img: "/portfolio/amax.jpg",
+    img: "/portfolio/2.png",
     title: "증축·보수 리모델링",
     sub: "기존 시설의 확장, 성능 개선",
     href: "/remodel",
