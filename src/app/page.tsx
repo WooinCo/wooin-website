@@ -214,7 +214,7 @@ export default function Home() {
             </Reveal>
 
             {/* 오른쪽: 사진 그리드 */}
-            <div className="flex-1 grid grid-cols-2 gap-3">
+            <div className="flex-1 w-full grid grid-cols-2 gap-3">
               {projectPreviews.map((item, i) => (
                 <Reveal
                   key={item.img}
@@ -251,10 +251,10 @@ export default function Home() {
       {youtubeVideos.length > 0 && (
         <section className="bg-navy-dark py-20 md:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
-            <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+            <div className="flex flex-col md:flex-row gap-10 md:gap-16 md:items-center">
 
               {/* 왼쪽: 텍스트 */}
-              <Reveal className="md:w-[36%] shrink-0">
+              <Reveal className="w-full md:w-[36%] shrink-0">
                 <p className="text-[0.6rem] font-black tracking-[0.3em] text-blue-300/60 uppercase mb-5">
                   VIDEO
                 </p>
