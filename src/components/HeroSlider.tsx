@@ -75,6 +75,7 @@ export default function HeroSlider() {
               muted
               playsInline
               className="w-full h-full object-cover object-center"
+              ref={(el) => { if (el) el.playbackRate = 0.4; }}
             />
           ) : (
             <Image
