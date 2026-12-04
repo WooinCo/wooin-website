@@ -206,61 +206,24 @@ export default function Home() {
             </Link>
           </Reveal>
 
-          {/* 그리드 — 첫 번째 이미지가 2열 spanning */}
-          <div className="grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-3">
-
-            {/* 메인 이미지 — 큼 */}
-            <Reveal className="col-span-2 md:col-span-7">
-              <Link href="/portfolio" className="group block relative overflow-hidden" style={{ aspectRatio: "16/10" }}>
-                <Image
-                  src={portfolioPreviews[0].img}
-                  alt={portfolioPreviews[0].title}
-                  fill
-                  className="object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, 58vw"
-                />
-                <div className="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/35 transition-colors duration-500" />
-                <div className="absolute bottom-5 left-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <p className="text-white font-black text-sm">{portfolioPreviews[0].title}</p>
-                  <p className="text-white/60 text-xs mt-0.5">{portfolioPreviews[0].location}</p>
-                </div>
-              </Link>
-            </Reveal>
-
-            {/* 오른쪽 작은 2장 */}
-            <div className="col-span-2 md:col-span-5 grid grid-rows-2 gap-2 md:gap-3">
-              {portfolioPreviews.slice(1, 3).map((item, i) => (
-                <Reveal key={item.img} delay={i * 0.08}>
-                  <Link href="/portfolio" className="group relative block overflow-hidden" style={{ aspectRatio: "4/3" }}>
-                    <Image
-                      src={item.img}
-                      alt={item.title}
-                      fill
-                      className="object-cover group-hover:scale-[1.05] transition-transform duration-700"
-                      sizes="(max-width: 768px) 50vw, 42vw"
-                    />
-                    <div className="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/35 transition-colors duration-500" />
-                    <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <p className="text-white font-black text-xs">{item.title}</p>
-                    </div>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-
-            {/* 하단 2장 */}
-            {portfolioPreviews.slice(3, 5).map((item, i) => (
-              <Reveal key={item.img} className="col-span-1 md:col-span-6" delay={0.1 + i * 0.08}>
-                <Link href="/portfolio" className="group relative block overflow-hidden" style={{ aspectRatio: "3/2" }}>
+          {/* 균일 비율 3열 그리드 — 모든 이미지 4:3 크롭 */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5">
+            {portfolioPreviews.map((item, i) => (
+              <Reveal key={item.img} delay={i * 0.06}>
+                <Link
+                  href="/portfolio"
+                  className="group relative block overflow-hidden"
+                  style={{ aspectRatio: "4/3" }}
+                >
                   <Image
                     src={item.img}
                     alt={item.title}
                     fill
-                    className="object-cover group-hover:scale-[1.05] transition-transform duration-700"
-                    sizes="(max-width: 768px) 50vw, 50vw"
+                    className="object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                    sizes="(max-width: 768px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/35 transition-colors duration-500" />
-                  <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/50 transition-colors duration-400" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                     <p className="text-white font-black text-sm">{item.title}</p>
                     <p className="text-white/60 text-xs mt-0.5">{item.location}</p>
                   </div>
