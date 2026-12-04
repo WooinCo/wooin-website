@@ -308,7 +308,7 @@ export default function Header() {
             {/* 견적문의 CTA */}
             <Link
               href="/contact"
-              className={`px-6 py-2.5 text-sm font-extrabold tracking-wide border-2 rounded-lg transition-all ${
+              className={`px-6 py-2.5 text-sm font-extrabold tracking-wide border-2 rounded-full transition-all ${
                 transparent
                   ? "border-white/70 text-white hover:bg-white hover:text-navy"
                   : "border-navy bg-navy text-white hover:bg-navy-dark"
