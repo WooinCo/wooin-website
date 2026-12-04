@@ -286,51 +286,6 @@ export default function Home() {
         </section>
       )}
 
-      {/* ═══════════════════════════════════════
-          CTA — 슬로건 풀타입
-      ═══════════════════════════════════════ */}
-      <section className="py-28 md:py-40 bg-white overflow-hidden relative">
-        {/* 배경 장식 — 큰 W */}
-        <span
-          className="absolute right-0 top-1/2 -translate-y-1/2 font-black text-gray-100 select-none leading-none pointer-events-none"
-          aria-hidden="true"
-          style={{ fontSize: "clamp(180px, 26vw, 420px)" }}
-        >
-          W
-        </span>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
-          <Reveal>
-            <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-10">
-              CONTACT US
-            </p>
-            <h2
-              className="font-black text-gray-900 tracking-tight leading-none"
-              style={{ fontSize: "clamp(2.6rem, 6vw, 6rem)" }}
-            >
-              내일을 짓는 기술,<br />사람을 향한 우인
-            </h2>
-            <p className="text-gray-400 text-sm mt-8 leading-relaxed">
-              공장·창고·물류센터의 신축부터 증축·보수·리모델링, 태양광 시공까지<br className="hidden md:block" />
-              현장에 맞는 최적의 솔루션으로 함께합니다.
-            </p>
-            <div className="flex flex-wrap gap-4 mt-10">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-10 py-4 bg-navy text-white font-black text-sm hover:bg-navy-dark transition-colors"
-              >
-                무료 견적문의 →
-              </Link>
-              <a
-                href="tel:031-662-7890"
-                className="inline-flex items-center gap-2 px-10 py-4 border border-gray-200 text-gray-700 font-bold text-sm hover:border-navy hover:text-navy transition-colors"
-              >
-                031-662-7890
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
     </div>
   );
