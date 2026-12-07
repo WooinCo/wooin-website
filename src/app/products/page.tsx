@@ -43,7 +43,7 @@ const categories = [
     eng: "Accessories",
     desc: "시공 완성도를 높이는 각종 부자재",
     products: [
-      { slug: "flashing", name: "플래싱", desc: "외벽·지붕 마감에 사용되는 금속 마감재" },
+      { slug: "flashing", name: "후레싱", desc: "외벽·지붕 마감에 사용되는 금속 마감재" },
       { slug: "accessories", name: "부속자재", desc: "시공에 필요한 각종 연결·고정 부속 자재" },
       { slug: "cleanroom-al-accessories", name: "클린룸AL부속자재", desc: "클린룸 환경에 적합한 알루미늄 전용 부속자재" },
     ],
