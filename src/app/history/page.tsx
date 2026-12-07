@@ -56,6 +56,10 @@ const history = [
     year: "2018",
     items: [{ text: "(주)아이엔지글로벌 설립", tag: "설립" as Tag }],
   },
+  {
+    year: "2008",
+    items: [{ text: "창업", tag: "설립" as Tag }],
+  },
 ];
 
 export default function History() {
