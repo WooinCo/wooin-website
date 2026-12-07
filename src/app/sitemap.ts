@@ -9,6 +9,7 @@ type ChangeFreq = MetadataRoute.Sitemap[0]["changeFrequency"];
 const routes: { path: string; priority: number; freq: ChangeFreq }[] = [
   { path: "/",            priority: 1.0, freq: "monthly" },
   { path: "/contact",     priority: 0.9, freq: "yearly"  },
+  { path: "/quote",       priority: 0.9, freq: "yearly"  },
   { path: "/portfolio",   priority: 0.9, freq: "weekly"  },
   { path: "/newbuild",    priority: 0.8, freq: "monthly" },
   { path: "/remodel",     priority: 0.8, freq: "monthly" },
