@@ -10,6 +10,9 @@ export default function MobileCTABar() {
   if (HIDDEN_PREFIXES.some((p) => pathname?.startsWith(p))) return null;
 
   return (
+    <>
+    {/* 고정 바 높이만큼 푸터 아래 여백 확보 */}
+    <div className="h-14 lg:hidden bg-navy-dark" aria-hidden="true" />
     <div className="fixed bottom-0 left-0 right-0 z-[55] lg:hidden flex h-14 shadow-[0_-4px_20px_rgba(0,0,0,0.12)]">
       <a
         href="tel:031-662-7890"
@@ -34,5 +37,6 @@ export default function MobileCTABar() {
         무료 견적문의
       </Link>
     </div>
+    </>
   );
 }

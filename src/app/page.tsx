@@ -90,10 +90,10 @@ export default function Home() {
               { to: 500, suffix: "건+", label: "누적 시공" },
               { to: 100, suffix: "%", label: "책임 완공" },
             ].map((stat, i) => (
-              <div key={stat.label} className="text-center px-4 md:px-10">
+              <div key={stat.label} className="text-center px-2 md:px-10">
                 <p
-                  className="font-black text-white leading-none"
-                  style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)" }}
+                  className="font-black text-white leading-none whitespace-nowrap"
+                  style={{ fontSize: "clamp(1.5rem, 6.5vw, 3.8rem)" }}
                 >
                   <CountUp to={stat.to} suffix={stat.suffix} duration={1.6} />
                 </p>
@@ -125,8 +125,8 @@ export default function Home() {
                 우인산업이 만드는<br />산업시설의 가치
               </h2>
             </div>
-            <div className="md:w-1/2 flex items-end justify-end">
-              <p className="text-gray-500 text-sm leading-relaxed text-right">
+            <div className="md:w-1/2 flex items-end md:justify-end">
+              <p className="text-gray-500 text-sm leading-relaxed md:text-right">
                 공장·창고·물류센터의 신축부터 증축·보수·리모델링,<br className="hidden md:block" />
                 태양광 지붕 시공까지 현장에 맞는 최적의 솔루션을 제공합니다.
               </p>

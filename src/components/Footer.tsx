@@ -70,8 +70,8 @@ export default function Footer() {
             <div className="mt-6 space-y-1.5 text-sm text-blue-100/80">
               <p>경기도 평택시 목천로 74-28</p>
               <p>
-                대표이사 조안다 &nbsp;|&nbsp; TEL 031-662-7890 &nbsp;|&nbsp; FAX
-                031-662-7891
+                대표이사 조안다 &nbsp;|&nbsp; <span className="whitespace-nowrap">TEL 031-662-7890</span> &nbsp;|&nbsp;{" "}
+                <span className="whitespace-nowrap">FAX 031-662-7891</span>
               </p>
               <p>사업자등록번호 460-87-00805</p>
               <p>시공지역 전국</p>
