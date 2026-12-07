@@ -82,7 +82,7 @@ export default function LinkPage() {
         {/* 커버 사진 */}
         <div className="relative h-44 sm:h-52">
           <Image
-            src="/images/building.png"
+            src="/images/building.jpg"
             alt="(주)우인산업 사옥"
             fill
             priority

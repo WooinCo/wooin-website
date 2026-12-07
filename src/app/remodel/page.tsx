@@ -146,7 +146,7 @@ export default function Remodel() {
       {/* CTA */}
       <section className="relative py-28 overflow-hidden">
         <Image
-          src="/images/building.png"
+          src="/images/building.jpg"
           alt=""
           fill
           className="object-cover object-top"

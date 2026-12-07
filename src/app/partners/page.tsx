@@ -38,7 +38,7 @@ export default function Partners() {
         title="협력사"
         subtitle="상생의 파트너십으로 더 나은 건축 솔루션을 만들어갑니다."
         current="협력사"
-        imageSrc="/images/building.png"
+        imageSrc="/images/building.jpg"
       />
 
       <section className="py-24 md:py-32 bg-white">

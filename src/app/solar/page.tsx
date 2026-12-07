@@ -72,7 +72,7 @@ export default function Solar() {
       {/* ── 히어로 ── */}
       <section className="relative min-h-[100vh] flex items-center overflow-hidden">
         <Image
-          src="/images/solar/hero-main.png"
+          src="/images/solar/hero-main.jpg"
           alt="우인솔라루프 WP-sr330"
           fill
           sizes="100vw"
@@ -511,7 +511,7 @@ export default function Solar() {
                 </div>
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                   <Image
-                    src="/images/solar/솔라애프터.png"
+                    src="/images/solar/솔라애프터.jpg"
                     alt="우인솔라루프 시공 완료 — 항공 사진"
                     width={5334}
                     height={3000}
@@ -707,7 +707,7 @@ export default function Solar() {
             <div className="max-w-5xl mx-auto grid grid-cols-2 gap-4 sm:gap-6">
               {[
                 { name: "솔라비포", ext: "png", w: 5334, h: 3000, label: "BEFORE" },
-                { name: "솔라애프터", ext: "png", w: 5334, h: 3000, label: "AFTER" },
+                { name: "솔라애프터", ext: "jpg", w: 2560, h: 1440, label: "AFTER" },
                 { name: "솔라비포2", ext: "png", w: 5334, h: 3000, label: "BEFORE" },
                 { name: "솔라애프터2", ext: "png", w: 5334, h: 3000, label: "AFTER" },
               ].map(({ name, ext, w, h, label }) => (

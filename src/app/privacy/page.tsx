@@ -18,8 +18,8 @@ export default function Privacy() {
             아래와 같은 개인정보를 수집합니다.
           </p>
           <ul className="list-disc pl-5 mt-3 space-y-1">
-            <li>필수항목: 이름, 연락처, 이메일, 공사 종류, 문의 내용</li>
-            <li>선택항목: 공사 위치, 첨부파일(도면·사진 등)</li>
+            <li>필수항목: 이름, 연락처, 공사 종류, 문의 내용</li>
+            <li>선택항목: 이메일, 공사 위치, 첨부파일(도면·사진 등)</li>
             <li>
               자동 수집 항목: 접속 IP, 접속 일시 등(부정 이용 방지 및 서비스
               개선 목적)
@@ -156,7 +156,7 @@ export default function Privacy() {
         title="개인정보처리방침"
         subtitle="(주)우인산업은 이용자의 개인정보를 소중히 보호합니다."
         current="개인정보처리방침"
-        imageSrc="/images/building.png"
+        imageSrc="/images/building.jpg"
       />
 
       <section className="py-24 md:py-32 bg-white">

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import Link from "next/link";
 import { upload } from "@vercel/blob/client";
+import { track } from "@vercel/analytics";
 
 interface FormFields {
   name: string;
@@ -117,6 +118,7 @@ export default function ContactForm() {
       });
 
       if (res.ok) {
+        track("quote_submit", { serviceType: form.serviceType });
         setStatus("success");
         setForm(initialForm);
         setFiles([]);
@@ -217,11 +219,10 @@ export default function ContactForm() {
       {/* 이메일 */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1.5">
-          이메일 <span className="text-red-500">*</span>
+          이메일 <span className="text-gray-400 text-xs">(선택)</span>
         </label>
         <input
           type="email"
-          required
           placeholder="이메일을 입력해주세요"
           value={form.email}
           onChange={set("email")}

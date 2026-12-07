@@ -16,7 +16,7 @@ export default function Organization() {
         title="조직도"
         subtitle="(주)우인산업의 조직 구성을 소개합니다."
         current="조직도"
-        imageSrc="/images/building.png"
+        imageSrc="/images/building.jpg"
       />
 
       <section className="py-24 md:py-32 bg-white">
