@@ -14,7 +14,7 @@ const companyInfo = [
   { label: "회사명", value: "(주)우인산업" },
   { label: "영문명", value: "WOOIN Construction Industry" },
   { label: "대표이사", value: "조안다" },
-  { label: "사업분야", value: "판넬공사 · 지붕공사 · 강판공사" },
+  { label: "사업분야", value: "패널공사 · 지붕공사 · 강판공사" },
   { label: "소재지", value: "경기도 평택시 목천로 74-28" },
   { label: "대표번호", value: "031-662-7890" },
   { label: "팩스", value: "031-662-7891" },
@@ -23,7 +23,7 @@ const companyInfo = [
 const values = [
   { title: "신뢰", desc: "약속한 것을 지키고, 보이지 않는 곳까지 정직하게 시공합니다." },
   { title: "전문성", desc: "각 분야 숙련된 시공 인력과 검증된 자재로 완성도를 높입니다." },
-  { title: "책임", desc: "시공 완료 후에도 끝까지 책임지는 사후관리를 약속합니다." },
+  { title: "책임", desc: "시공 완료 후에도 끝까지 책임지는 사후 관리를 약속합니다." },
 ];
 
 export default function About() {
@@ -66,7 +66,7 @@ export default function About() {
                   홈페이지를 찾아주셔서 진심으로 감사드립니다.
                 </p>
                 <p>
-                  저희 우인산업은 판넬공사, 지붕공사, 강판공사를 전문으로 하는
+                  저희 우인산업은 패널공사, 지붕공사, 강판공사를 전문으로 하는
                   건설 기업으로, 고객 여러분의 소중한 공간을 최고의 기술과
                   성실함으로 완성하기 위해 끊임없이 노력하고 있습니다.
                 </p>

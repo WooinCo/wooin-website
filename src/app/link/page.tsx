@@ -6,10 +6,10 @@ import OutboundLink from "@/components/OutboundLink";
 export const metadata: Metadata = {
   title: "(주)우인산업 — 모든 채널 한눈에",
   description:
-    "판넬·지붕·강판공사 전문 (주)우인산업. 견적문의·유튜브·인스타그램·블로그를 한 곳에서.",
+    "패널·지붕·강판공사 전문 (주)우인산업. 견적 문의·유튜브·인스타그램·블로그를 한 곳에서.",
   openGraph: {
     title: "(주)우인산업 — 모든 채널 한눈에",
-    description: "판넬·지붕·강판공사 전문 (주)우인산업. 견적문의·채널 바로가기.",
+    description: "패널·지붕·강판공사 전문 (주)우인산업. 견적 문의·채널 바로가기.",
   },
 };
 
@@ -112,7 +112,7 @@ export default function LinkPage() {
             <p className="mt-2 text-gray-500 text-sm leading-relaxed">
               내일을 짓는 기술, 사람을 향한 우인(佑人)
               <br />
-              판넬 · 지붕 · 강판공사 전문 기업
+              패널 · 지붕 · 강판공사 전문 기업
             </p>
           </div>
 
@@ -200,7 +200,7 @@ export default function LinkPage() {
               href="/privacy"
               className="text-xs text-gray-400 underline underline-offset-2 hover:text-gray-600 transition-colors"
             >
-              개인정보처리방침
+              개인정보 처리방침
             </a>
           </div>
         </div>

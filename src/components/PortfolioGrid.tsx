@@ -358,7 +358,7 @@ function EmptyState() {
     <div className="text-center py-24 text-gray-400">
       <PhotoIcon className="w-14 h-14 mx-auto mb-4" />
       <p className="text-lg font-medium text-gray-500 mb-2">
-        시공 사례를 추가해주세요
+        시공 사례를 추가해 주세요
       </p>
       <p className="text-sm leading-relaxed">
         <code className="bg-gray-100 px-2 py-0.5 rounded text-xs">

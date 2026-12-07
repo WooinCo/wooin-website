@@ -43,7 +43,7 @@ const categories = [
     eng: "Accessories",
     desc: "시공 완성도를 높이는 각종 부자재",
     products: [
-      { slug: "flashing", name: "후레싱", desc: "외벽·지붕 마감에 사용되는 금속 마감재" },
+      { slug: "flashing", name: "플래싱", desc: "외벽·지붕 마감에 사용되는 금속 마감재" },
       { slug: "accessories", name: "부속자재", desc: "시공에 필요한 각종 연결·고정 부속 자재" },
       { slug: "cleanroom-al-accessories", name: "클린룸AL부속자재", desc: "클린룸 환경에 적합한 알루미늄 전용 부속자재" },
     ],
@@ -65,7 +65,7 @@ const sectionBg = ["bg-white", "bg-navy-dark", "bg-white", "bg-navy-dark"];
 // EPS·그라스울·우레탄 라이트박스 상단 상세 설명
 const longDescMap: Record<string, string> = {
   "eps-panel":
-    "일명 스티로폼패널로 불리며 가장 널리 사용되는 건축외장용 패널입니다. 경제적인 가격과 우수한 단열성능은 물론, 건물의 구조체 역할을 겸할 수 있을 만큼 높은 강도로 두루 사용됩니다. 우인산업은 EPS 알갱이에 난연재를 주입하여 일반 EPS 제품보다 화재 안전성을 높인 난연 EPS를 생산하고 있습니다.",
+    "흔히 스티로폼 패널이라고 불리며 가장 널리 사용되는 건축외장용 패널입니다. 경제적인 가격과 우수한 단열성능은 물론, 건물의 구조체 역할을 겸할 수 있을 만큼 높은 강도로 두루 사용됩니다. 우인산업은 EPS 알갱이에 난연재를 주입하여 일반 EPS 제품보다 화재 안전성을 높인 난연 EPS를 생산하고 있습니다.",
   "glass-wool-panel":
     "내외피재인 도장용융아연도금강판 사이에 무기질 단열재인 글라스울을 심재로 한 건축외장용 패널로, 화재 안전성이 매우 우수하며 오랜 시간이 지나도 열화에 강한 내구성을 갖춘 고성능 제품입니다.",
   "urethane-panel":
@@ -189,7 +189,7 @@ export default function Products() {
               제품 견적이 필요하신가요?
             </h2>
             <p className="text-gray-500 mb-8">
-              원하시는 제품과 규격을 알려주시면 빠르게 견적을 드립니다.
+              원하시는 제품과 규격을 알려 주시면 빠르게 견적을 드립니다.
             </p>
             <Link
               href="/contact"

@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
 
     if (!name || !phone || !serviceType || !message) {
       return NextResponse.json(
-        { error: "필수 항목을 모두 입력해주세요." },
+        { error: "필수 항목을 모두 입력해 주세요." },
         { status: 400 }
       );
     }
@@ -120,7 +120,7 @@ export async function POST(request: NextRequest) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
       console.error("RESEND_API_KEY is not set");
-      return mailFailed(500, "메일 설정 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+      return mailFailed(500, "메일 설정 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
     }
     const resend = new Resend(apiKey);
 

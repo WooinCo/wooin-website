@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "견적문의",
-  description: "우인산업에 판넬공사, 지붕공사, 강판공사 견적을 문의하세요. 031-662-7890",
+  description: "우인산업에 패널공사, 지붕공사, 강판공사 견적을 문의하세요. 031-662-7890",
 };
 
 const contactInfo = [
@@ -46,7 +46,7 @@ const contactInfo = [
 ];
 
 const steps = [
-  { no: "1", title: "온라인 문의 접수", desc: "아래 양식을 작성하여 제출해주세요." },
+  { no: "1", title: "온라인 문의 접수", desc: "아래 양식을 작성하여 제출해 주세요." },
   { no: "2", title: "담당자 연락", desc: "영업일 기준 1~2일 내 연락드립니다." },
   { no: "3", title: "현장 방문 및 견적", desc: "현장 확인 후 정확한 견적을 제공합니다." },
 ];
