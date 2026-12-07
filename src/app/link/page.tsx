@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import OutboundLink from "@/components/OutboundLink";
+import YouTubeLite from "@/components/YouTubeLite";
 
 export const metadata: Metadata = {
   title: "(주)우인산업 — 모든 채널 한눈에",
@@ -125,13 +126,7 @@ export default function LinkPage() {
 
           {/* 유튜브 홍보영상 (자동재생 없음) */}
           <div className="mt-5 rounded-2xl overflow-hidden shadow-lg aspect-video bg-black">
-            <iframe
-              src="https://www.youtube.com/embed/pdJUpg7AOUs"
-              title="(주)우인산업 홍보영상"
-              allow="clipboard-write; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              className="w-full h-full"
-            />
+            <YouTubeLite id="pdJUpg7AOUs" title="(주)우인산업 홍보영상" sizes="(max-width: 768px) 100vw, 448px" />
           </div>
 
           {/* 유튜브 배너 (채널 바로가기) */}
