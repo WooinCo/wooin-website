@@ -138,8 +138,8 @@ export default function Business() {
                         key={feat}
                         className="flex items-center gap-2.5 text-sm text-gray-700"
                       >
-                        <span className="w-5 h-5 rounded-full bg-sky text-navy flex items-center justify-center text-xs font-bold shrink-0">
-                          ✓
+                        <span className="w-5 h-5 rounded-full bg-sky text-navy flex items-center justify-center shrink-0">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} className="w-3 h-3" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
                         </span>
                         {feat}
                       </div>

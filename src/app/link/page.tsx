@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import OutboundLink from "@/components/OutboundLink";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 type LinkItem = {
-  icon: string;
+  icon: ReactNode;
   label: string;
   sub?: string;
   href: string;
@@ -23,7 +24,7 @@ type LinkItem = {
 
 const topLinks: LinkItem[] = [
   {
-    icon: "📝",
+    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="w-5 h-5 shrink-0" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>,
     label: "무료 견적문의",
     sub: "온라인으로 빠르게 신청",
     href: "https://quote.wooin-j.co.kr",
@@ -31,7 +32,7 @@ const topLinks: LinkItem[] = [
     event: "link_quote",
   },
   {
-    icon: "📞",
+    icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="w-5 h-5 shrink-0" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>,
     label: "전화 상담",
     sub: "031-662-7890",
     href: "tel:031-662-7890",
@@ -57,8 +58,8 @@ function LinkButton({ link }: { link: LinkItem }) {
           : "bg-mist text-gray-800 border border-gray-200 hover:bg-gray-100"
       }`}
     >
-      <span className="font-bold">
-        <span className="mr-1.5">{link.icon}</span>
+      <span className="font-bold inline-flex items-center gap-1.5">
+        {link.icon}
         {link.label}
       </span>
       {link.sub && (
