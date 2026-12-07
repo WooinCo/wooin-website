@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import CertificateGallery from "@/components/CertificateGallery";
 
 export const metadata: Metadata = {
-  title: "회사소개 | (주)우인산업",
+  title: "회사소개",
   description: "우인산업 대표이사 인사말, 회사 정보, 오시는 길을 안내합니다.",
 };
 

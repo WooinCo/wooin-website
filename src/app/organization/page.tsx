@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import OrganizationChart from "@/components/OrganizationChart";
 
 export const metadata: Metadata = {
-  title: "조직도 | (주)우인산업",
+  title: "조직도",
   description: "(주)우인산업의 조직 구성을 안내합니다.",
 };
 

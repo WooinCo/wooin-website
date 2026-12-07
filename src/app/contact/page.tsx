@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "견적문의 | (주)우인산업",
+  title: "견적문의",
   description: "우인산업에 판넬공사, 지붕공사, 강판공사 견적을 문의하세요. 031-662-7890",
 };
 

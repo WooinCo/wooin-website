@@ -5,7 +5,7 @@ import PageBanner from "@/components/PageBanner";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "사업영역 | (주)우인산업",
+  title: "사업영역",
   description:
     "우인산업의 신축공사, 증축·보수·리모델링, 태양광(솔라루프) 사업을 소개합니다. 철골·판넬·지붕·강판까지 전 공정 직접 시공.",
 };

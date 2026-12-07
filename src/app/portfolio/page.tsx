@@ -3,7 +3,7 @@ import PageBanner from "@/components/PageBanner";
 import PortfolioGrid from "@/components/PortfolioGrid";
 
 export const metadata: Metadata = {
-  title: "포트폴리오 | (주)우인산업",
+  title: "포트폴리오",
   description: "우인산업의 판넬공사, 지붕공사, 강판공사 시공 사례를 확인하세요.",
 };
 

@@ -3,7 +3,7 @@ import PageBanner from "@/components/PageBanner";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "연혁 | (주)우인산업",
+  title: "연혁",
   description: "(주)우인산업의 설립부터 인증·등록 취득까지의 연혁을 소개합니다.",
 };
 

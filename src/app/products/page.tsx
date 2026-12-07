@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductLightbox";
 
 export const metadata: Metadata = {
-  title: "제품소개 | (주)우인산업",
+  title: "제품소개",
   description:
     "우인산업이 취급하는 샌드위치 패널, 성형강판, 부자재 제품을 소개합니다.",
 };
