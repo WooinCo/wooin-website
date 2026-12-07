@@ -30,7 +30,7 @@ const services = [
   {
     id: "remodel",
     detailHref: "/remodel",
-    img: "/portfolio/2.png",
+    img: "/portfolio/2.jpg",
     eng: "EXTENSION, REPAIR & REMODELING",
     title: "증축·보수·리모델링",
     desc: "운영 중인 건물의 증축·리모델링부터 노후 지붕·외벽의 누수·부식 보수까지 함께 진행합니다. 기존 구조와의 연결을 고려한 철골 증축, 외벽·지붕 교체, 단열 보강, 정밀 진단 후 방수·부분 보수까지 건물 상태에 맞는 최적의 솔루션을 제공합니다.",
@@ -46,7 +46,7 @@ const services = [
   {
     id: "solar",
     detailHref: "/solar",
-    img: "/images/solar/hero-main.png",
+    img: "/images/solar/hero-main.jpg",
     eng: "SOLAR ROOF",
     title: "태양광(솔라루프)",
     desc: "지붕 방수와 태양광 발전을 하나의 시스템으로 해결하는 우인솔라루프 WP-sr330. 볼트리스 구조로 누수 문제를 원천 차단하고, 자체 성형기를 보유해 현장에서 바로 생산·시공하는 NON-STOP 공정을 제공합니다.",
@@ -169,7 +169,7 @@ export default function Business() {
 
       {/* CTA */}
       <section className="relative py-28 overflow-hidden">
-        <Image src="/images/solar/솔라애프터.png" alt="" fill className="object-cover object-top" />
+        <Image src="/images/solar/솔라애프터.jpg" alt="" fill className="object-cover object-top" />
         <div className="absolute inset-0 bg-navy-dark/85" />
         <div className="relative max-w-3xl mx-auto px-4 text-center">
           <Reveal>

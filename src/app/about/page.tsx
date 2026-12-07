@@ -44,7 +44,7 @@ export default function About() {
             <Reveal>
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/images/building.png"
+                  src="/images/building.jpg"
                   alt="우인산업"
                   fill
                   className="object-cover"

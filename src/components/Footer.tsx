@@ -25,7 +25,7 @@ export default function Footer() {
               판넬·지붕·강판공사, 우인산업과 함께하세요
             </h3>
             <p className="text-blue-200/70 text-sm mt-1.5">
-              전문 상담원이 무료로 견적을 안내해 드립니다.
+              담당자가 직접 확인 후 무료로 견적을 안내해 드립니다.
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0">

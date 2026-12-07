@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true }); // 스패머에게 성공처럼 보여줌
     }
 
-    if (!name || !phone || !email || !serviceType || !message) {
+    if (!name || !phone || !serviceType || !message) {
       return NextResponse.json(
         { error: "필수 항목을 모두 입력해주세요." },
         { status: 400 }
@@ -147,7 +147,7 @@ export async function POST(request: NextRequest) {
     const { error } = await resend.emails.send({
       from: process.env.EMAIL_FROM || "우인산업 홈페이지 <onboarding@resend.dev>",
       to: toList,
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject: `[우인산업 견적문의] ${name}님 / ${serviceType}`,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:12px;">
@@ -165,7 +165,7 @@ export async function POST(request: NextRequest) {
             </tr>
             <tr style="background:#f3f6ff;">
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;">이메일</td>
-              <td style="padding:10px 14px;">${esc(email)}</td>
+              <td style="padding:10px 14px;">${esc(email || "-")}</td>
             </tr>
             <tr>
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;">공사 종류</td>

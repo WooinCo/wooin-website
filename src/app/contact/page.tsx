@@ -57,7 +57,7 @@ export default function Contact() {
       <PageBanner
         eyebrow="Contact"
         title="견적문의"
-        subtitle="전문 상담원이 신속하고 정확하게 답변드리겠습니다."
+        subtitle="담당자가 직접 확인 후 정확하게 답변드리겠습니다."
         current="견적문의"
         imageSrc="/images/banners/contact.jpg"
       />
