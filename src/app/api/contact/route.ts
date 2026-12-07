@@ -1,10 +1,68 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { Resend } from "resend";
 import { put } from "@vercel/blob";
+import { recordMailFailure } from "@/lib/mail-status";
 
 export const runtime = "nodejs";
 
 const TEST_FROM = "우인산업 홈페이지 <onboarding@resend.dev>";
+const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+async function sendReceipt(resend: Resend, from: string, to: string, serviceType: string) {
+  if (to.length > 254 || !EMAIL_RE.test(to)) return;
+  // 고객이 쓴 문장은 다시 싣지 않는다 (남의 주소로 광고 문구를 보내는 통로가 되지 않도록)
+  const type = /^[가-힣·\s-]{1,20}$/.test(serviceType) ? serviceType : "";
+  const at = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
+  const row = (label: string, value: string) =>
+    `<tr><td style="padding:10px 14px;font-weight:bold;color:#1c3177;width:90px;">${label}</td><td style="padding:10px 14px;">${esc(value)}</td></tr>`;
+  try {
+    const { error } = await resend.emails.send({
+      from,
+      to,
+      replyTo: "info@wooin-j.co.kr",
+      subject: "[우인산업] 견적 문의가 접수되었습니다",
+      html: `
+        <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:12px;color:#374151;">
+          <h2 style="color:#1c3177;margin:0 0 16px;font-size:18px;">견적 문의가 접수되었습니다</h2>
+          <p style="margin:0;line-height:1.7;">
+            안녕하세요, (주)우인산업입니다.<br/>
+            홈페이지로 보내 주신 견적 문의가 정상적으로 접수되었습니다.<br/>
+            담당자가 직접 확인한 뒤 연락드리겠습니다.
+          </p>
+          <table style="width:100%;border-collapse:collapse;margin:20px 0;background:#f3f6ff;">
+            ${type ? row("공사 종류", type) : ""}
+            ${row("접수 시각", at)}
+          </table>
+          <p style="margin:0;line-height:1.7;">
+            급하시면 <a href="tel:031-662-7890" style="color:#1c3177;font-weight:bold;">031-662-7890</a>(평일 09:00~18:00)으로 전화해 주세요.<br/>
+            추가 사진이나 도면이 있으면 이 메일에 회신으로 보내 주세요.
+          </p>
+          <p style="margin:24px 0 0;font-size:12px;color:#9ca3af;line-height:1.6;">
+            본인이 문의하지 않으셨다면 이 메일은 무시하셔도 됩니다.<br/>
+            (주)우인산업 · 경기도 평택시 목천로 74-28 · TEL 031-662-7890
+          </p>
+        </div>
+      `,
+      text: [
+        "안녕하세요, (주)우인산업입니다.",
+        "홈페이지로 보내 주신 견적 문의가 정상적으로 접수되었습니다.",
+        "담당자가 직접 확인한 뒤 연락드리겠습니다.",
+        "",
+        ...(type ? [`공사 종류: ${type}`] : []),
+        `접수 시각: ${at}`,
+        "",
+        "급하시면 031-662-7890(평일 09:00~18:00)으로 전화해 주세요.",
+        "추가 사진이나 도면이 있으면 이 메일에 회신으로 보내 주세요.",
+        "",
+        "본인이 문의하지 않으셨다면 이 메일은 무시하셔도 됩니다.",
+        "(주)우인산업 · 경기도 평택시 목천로 74-28",
+      ].join("\n"),
+    });
+    if (error) console.error("Receipt mail failed:", error);
+  } catch (err) {
+    console.error("Receipt mail failed:", err);
+  }
+}
 
 async function saveInquiry(
   inquiry: Record<string, unknown>,
@@ -159,7 +217,7 @@ export async function POST(request: NextRequest) {
     const mail = {
       from: process.env.EMAIL_FROM || TEST_FROM,
       to: toList,
-      ...(email ? { replyTo: email } : {}),
+      ...(email && EMAIL_RE.test(email.trim()) ? { replyTo: email.trim() } : {}),
       subject: `[우인산업 견적문의] ${name}님 / ${serviceType}`,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:12px;">
@@ -204,6 +262,7 @@ export async function POST(request: NextRequest) {
     };
 
     let { error } = await resend.emails.send(mail);
+    const sentFromDomain = !error && !mail.from.includes("@resend.dev");
     // 회사 도메인 인증이 깨져도 알림이 끊기지 않게 Resend 공용 시험 주소로 다시 보낸다.
     if (error?.name === "validation_error") {
       console.error("Resend rejected, retrying from test sender:", error);
@@ -222,7 +281,13 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error("Resend error:", error);
+      await recordMailFailure(error);
       return mailFailed(500, "메일 발송에 실패했습니다.");
+    }
+
+    // 시험 주소로는 고객에게 보낼 수 없으므로 회사 도메인으로 나간 경우에만 접수 확인 메일을 보낸다
+    if (email && sentFromDomain) {
+      after(() => sendReceipt(resend, mail.from, email.trim(), serviceType));
     }
 
     return NextResponse.json({ success: true });
