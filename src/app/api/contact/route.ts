@@ -4,7 +4,10 @@ import { put } from "@vercel/blob";
 
 export const runtime = "nodejs";
 
-async function saveInquiry(inquiry: Record<string, unknown>): Promise<boolean> {
+async function saveInquiry(
+  inquiry: Record<string, unknown>,
+  folder = "inquiries"
+): Promise<boolean> {
   try {
     const now = new Date();
     // sv-SE 로캘은 "YYYY-MM-DD HH:MM:SS" 형식이라 날짜별 폴더·시각 파일명으로 쓰기 좋다
@@ -12,7 +15,7 @@ async function saveInquiry(inquiry: Record<string, unknown>): Promise<boolean> {
       .toLocaleString("sv-SE", { timeZone: "Asia/Seoul" })
       .split(" ");
     await put(
-      `inquiries/${day}/${time.replace(/:/g, "")}.json`,
+      `${folder}/${day}/${time.replace(/:/g, "")}.json`,
       JSON.stringify({ receivedAt: now.toISOString(), ...inquiry }, null, 2),
       {
         access: "private",
@@ -53,7 +56,7 @@ export async function POST(request: NextRequest) {
       message,
       files,
       _hp,
-      _t,
+      _elapsed,
     }: {
       name: string;
       phone: string;
@@ -63,14 +66,11 @@ export async function POST(request: NextRequest) {
       message: string;
       files?: UploadedFile[];
       _hp?: string;
-      _t?: number;
+      _elapsed?: number;
     } = body;
 
-    // 스팸 방지: 허니팟 필드가 채워졌거나 3초 미만 제출이면 무시
+    // 허니팟이 채워졌으면 봇으로 보고 버린다 (봇에게는 성공처럼 보여줌)
     if (_hp) {
-      return NextResponse.json({ success: true }); // 봇에게 성공처럼 보여줌
-    }
-    if (_t && Date.now() - _t < 3000) {
       return NextResponse.json({ success: true });
     }
 
@@ -84,11 +84,21 @@ export async function POST(request: NextRequest) {
       "bitcoin", "forex", "binary option", "wire transfer",
       "inheritance", "beneficiary", "next of kin",
     ];
-    const msgLower = (message + " " + name + " " + email).toLowerCase();
-    const isSpam = SPAM_KEYWORDS.some((kw) => msgLower.includes(kw));
-    if (isSpam) {
-      console.warn("Spam detected, silently dropping:", { name, email });
-      return NextResponse.json({ success: true }); // 스패머에게 성공처럼 보여줌
+    // 단어 단위로만 찾는다 (글자 조각으로 찾으면 "android"에 "roi"가 걸림). 이메일 주소는 검사하지 않는다.
+    const text = `${message ?? ""} ${name ?? ""}`.toLowerCase();
+    const spamWord = SPAM_KEYWORDS.find((kw) =>
+      new RegExp(`(?<![a-z0-9])${kw.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}(?![a-z0-9])`).test(text)
+    );
+    // 폼을 연 지 3초 안에 보낸 제출 (경과 시간은 브라우저가 직접 재서 보내므로 기기 시계와 무관)
+    const tooFast = typeof _elapsed === "number" && _elapsed < 3000;
+    if (spamWord || tooFast) {
+      // 오판일 수 있으므로 버리지 않고 별도 폴더에 보관 (스패머에게는 성공처럼 보여줌)
+      await saveInquiry(
+        { name, phone, email, serviceType, location: location || "", message,
+          files: Array.isArray(files) ? files : [], spamReason: spamWord ? `keyword:${spamWord}` : "too_fast" },
+        "inquiries/spam"
+      );
+      return NextResponse.json({ success: true });
     }
 
     if (!name || !phone || !serviceType || !message) {

@@ -141,9 +141,11 @@ export default function Privacy() {
       title: "9. 개인정보 처리방침의 변경",
       body: (
         <p>
-          이 개인정보 처리방침은 법령·정책 또는 보안 기술의 변경에 따라
-          내용의 추가·삭제 및 수정이 있을 시에는 변경사항의 시행 7일
-          전부터 홈페이지 공지사항을 통하여 고지합니다.
+          이 개인정보 처리방침이 법령·정책 또는 보안 기술의 변경에 따라
+          추가·삭제·수정되는 경우, 변경 내용과 시행일을 이 페이지 하단의
+          &lsquo;변경 이력&rsquo;에 게시합니다. 수집하는 개인정보 항목, 이용
+          목적, 처리 위탁 등 이용자의 권리에 중요한 변경이 있는 경우에는
+          시행 7일 전부터 이 페이지에 미리 게시합니다.
         </p>
       ),
     },
@@ -171,7 +173,7 @@ export default function Privacy() {
               알려 드립니다.
             </p>
             <p className="text-gray-400 text-sm mt-4">
-              시행일자: 2026년 8월 25일
+              시행일자: 2026년 12월 7일
             </p>
           </Reveal>
 
@@ -187,6 +189,22 @@ export default function Privacy() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal className="mt-14 pt-8 border-t border-gray-100">
+            <h2 className="text-lg font-extrabold text-navy tracking-tight mb-3">
+              변경 이력
+            </h2>
+            <ul className="text-gray-600 text-sm leading-relaxed space-y-2">
+              <li>
+                <strong className="text-gray-800">2026년 12월 7일</strong> — 이메일을
+                선택 항목으로 변경, 처리 위탁 업무에 &lsquo;견적 문의 내용
+                저장&rsquo;(Vercel Inc.) 추가, 변경 고지 방법 명시
+              </li>
+              <li>
+                <strong className="text-gray-800">2026년 8월 25일</strong> — 최초 시행
+              </li>
+            </ul>
+          </Reveal>
         </div>
       </section>
     </div>
