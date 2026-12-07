@@ -23,7 +23,7 @@ const categories = [
       { slug: "line-metal-panel", name: "라인메탈패널", desc: "선명한 라인 디자인의 금속 외장 패널" },
       { slug: "marble-exposed-concrete", name: "대리석·노출콘크리트", desc: "대리석 및 노출콘크리트 질감을 구현한 패널" },
       { slug: "eps-panel", name: "EPS패널", desc: "경량 단열재를 적용한 범용 샌드위치 패널" },
-      { slug: "glass-wool-panel", name: "그라스울패널", desc: "유리섬유 단열재 적용, 우수한 방화·단열 성능" },
+      { slug: "glass-wool-panel", name: "글라스울패널", desc: "유리섬유 단열재 적용, 우수한 방화·단열 성능" },
       { slug: "urethane-panel", name: "우레탄패널", desc: "고발포 우레탄 심재로 단열 성능이 탁월한 패널" },
       { slug: "sound-absorbing-panel", name: "흡음패널", desc: "소음 차단이 필요한 공간에 적합한 흡음 패널" },
     ],
@@ -45,7 +45,7 @@ const categories = [
     products: [
       { slug: "flashing", name: "후레싱", desc: "외벽·지붕 마감에 사용되는 금속 마감재" },
       { slug: "accessories", name: "부속자재", desc: "시공에 필요한 각종 연결·고정 부속 자재" },
-      { slug: "cleanroom-al-accessories", name: "크린룸AL부속자재", desc: "클린룸 환경에 적합한 알루미늄 전용 부속자재" },
+      { slug: "cleanroom-al-accessories", name: "클린룸AL부속자재", desc: "클린룸 환경에 적합한 알루미늄 전용 부속자재" },
     ],
   },
   {
@@ -65,7 +65,7 @@ const sectionBg = ["bg-white", "bg-navy-dark", "bg-white", "bg-navy-dark"];
 // EPS·그라스울·우레탄 라이트박스 상단 상세 설명
 const longDescMap: Record<string, string> = {
   "eps-panel":
-    "일명 스티로폼패널로 불리며 가장 널리 사용되는 건축외장용 패널입니다. 경제적인 가격과 우수한 단열성능은 물론, 건물의 구조체 역할을 겸할 수 있을 만큼 높은 강도로 두루 사용됩니다. 우인산업은 EPS 알갱이에 난연재를 주입하여 일반 EPS 제품보다 화재 안정성을 높인 난연 EPS를 생산하고 있습니다.",
+    "일명 스티로폼패널로 불리며 가장 널리 사용되는 건축외장용 패널입니다. 경제적인 가격과 우수한 단열성능은 물론, 건물의 구조체 역할을 겸할 수 있을 만큼 높은 강도로 두루 사용됩니다. 우인산업은 EPS 알갱이에 난연재를 주입하여 일반 EPS 제품보다 화재 안전성을 높인 난연 EPS를 생산하고 있습니다.",
   "glass-wool-panel":
     "내외피재인 도장용융아연도금강판 사이에 무기질 단열재인 글라스울을 심재로 한 건축외장용 패널로, 화재 안전성이 매우 우수하며 오랜 시간이 지나도 열화에 강한 내구성을 갖춘 고성능 제품입니다.",
   "urethane-panel":

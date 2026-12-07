@@ -15,7 +15,7 @@ const services = [
   },
   {
     img: "/portfolio/2.png",
-    title: "증축·보수 리모델링",
+    title: "증축·보수·리모델링",
     sub: "기존 시설의 확장, 성능 개선",
     href: "/remodel",
   },
@@ -60,7 +60,7 @@ const strengths = [
       </svg>
     ),
     title: "책임 있는 시공 관리",
-    desc: "만전·품질·일정까지 끝까지 책임지는 시공",
+    desc: "안전·품질·일정까지 끝까지 책임지는 시공",
   },
 ];
 
@@ -69,8 +69,8 @@ const projectPreviews = [
   { img: "/portfolio/1.png",           title: "평택 신축공사",  location: "경기 평택", wide: true },
   { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산", wide: false },
   { img: "/portfolio/ansung-solar.png", title: "안성 솔라루프", location: "경기 안성", wide: false },
-  { img: "/portfolio/일진1.jpg",        title: "일진 신축공사", location: "경기도",    wide: false },
-  { img: "/portfolio/ls-cosmetics.jpg", title: "LS 증축공사",   location: "충청남도",  wide: false },
+  { img: "/portfolio/일진1.jpg",        title: "완주 신축공사", location: "전북 완주", wide: false },
+  { img: "/portfolio/ls-cosmetics.jpg", title: "인천 신축공사", location: "인천광역시", wide: false },
 ];
 
 export default function Home() {

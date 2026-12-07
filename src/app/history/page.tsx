@@ -49,7 +49,7 @@ const history = [
     year: "2019",
     items: [
       { text: "품질경영시스템 인증 (ISO 9001)", tag: "인증" as Tag },
-      { text: "환경경영시스템 인증 (ISO 14004)", tag: "인증" as Tag },
+      { text: "환경경영시스템 인증 (ISO 14001)", tag: "인증" as Tag },
     ],
   },
   {
