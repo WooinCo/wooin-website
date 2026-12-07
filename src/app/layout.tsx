@@ -5,6 +5,7 @@ import SiteChrome from "@/components/SiteChrome";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/lib/site-url";
 import ConversionTracker from "@/components/ConversionTracker";
+import StructuredData from "@/components/StructuredData";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,6 +53,7 @@ export default function RootLayout({
         <SiteChrome footer={<Footer />}>{children}</SiteChrome>
         <Analytics />
         <ConversionTracker />
+        <StructuredData />
       </body>
     </html>
   );
