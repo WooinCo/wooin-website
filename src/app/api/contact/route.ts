@@ -4,6 +4,8 @@ import { put } from "@vercel/blob";
 
 export const runtime = "nodejs";
 
+const TEST_FROM = "우인산업 홈페이지 <onboarding@resend.dev>";
+
 async function saveInquiry(
   inquiry: Record<string, unknown>,
   folder = "inquiries"
@@ -154,8 +156,8 @@ export async function POST(request: NextRequest) {
             .join("<br/>")
         : "없음";
 
-    const { error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || "우인산업 홈페이지 <onboarding@resend.dev>",
+    const mail = {
+      from: process.env.EMAIL_FROM || TEST_FROM,
       to: toList,
       ...(email ? { replyTo: email } : {}),
       subject: `[우인산업 견적문의] ${name}님 / ${serviceType}`,
@@ -199,7 +201,24 @@ export async function POST(request: NextRequest) {
           </p>
         </div>
       `,
-    });
+    };
+
+    let { error } = await resend.emails.send(mail);
+    // 회사 도메인 인증이 깨져도 알림이 끊기지 않게 Resend 공용 시험 주소로 다시 보낸다.
+    if (error?.name === "validation_error") {
+      console.error("Resend rejected, retrying from test sender:", error);
+      if (!mail.from.includes("@resend.dev")) {
+        ({ error } = await resend.emails.send({ ...mail, from: TEST_FROM }));
+      }
+      // 시험 주소는 Resend 가입 이메일로만 보낼 수 있고, 거절 메시지 괄호 안에 그 주소가 있다
+      const owner =
+        error?.name === "validation_error"
+          ? error.message.match(/\(([^()\s]+@[^()\s]+)\)/)?.[1]
+          : undefined;
+      if (owner) {
+        ({ error } = await resend.emails.send({ ...mail, from: TEST_FROM, to: [owner] }));
+      }
+    }
 
     if (error) {
       console.error("Resend error:", error);
