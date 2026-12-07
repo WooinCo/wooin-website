@@ -90,7 +90,7 @@ export default function Privacy() {
                 <tr>
                   <td className="p-3 border border-gray-200">Vercel Inc.</td>
                   <td className="p-3 border border-gray-200">
-                    웹사이트 호스팅 및 첨부파일 저장
+                    웹사이트 호스팅, 견적문의 내용 및 첨부파일 저장
                   </td>
                 </tr>
               </tbody>
