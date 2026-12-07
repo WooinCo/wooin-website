@@ -6,6 +6,20 @@ export const metadata: Metadata = {
   title: "견적문의",
   description:
     "(주)우인산업 온라인 견적문의. 판넬공사·지붕공사·강판공사 견적을 빠르게 문의하세요. 031-662-7890",
+  openGraph: {
+    title: "견적문의 | (주)우인산업",
+    description:
+      "(주)우인산업 온라인 견적문의. 판넬공사·지붕공사·강판공사 견적을 빠르게 문의하세요. 031-662-7890",
+    url: "/quote",
+    images: [
+      {
+        url: "/images/hero-slide-1.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "(주)우인산업 — 판넬·지붕·강판공사 전문",
+      },
+    ],
+  },
 };
 
 const contactInfo = [

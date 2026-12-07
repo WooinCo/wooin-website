@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "(주)우인산업 — 모든 채널 한눈에",
     description: "판넬·지붕·강판공사 전문 (주)우인산업. 견적문의·채널 바로가기.",
+    url: "/link",
+    images: [
+      {
+        url: "/images/hero-slide-1.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "(주)우인산업 — 판넬·지붕·강판공사 전문",
+      },
+    ],
   },
 };
 
