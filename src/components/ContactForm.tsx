@@ -145,7 +145,11 @@ export default function ContactForm() {
   if (status === "success") {
     return (
       <div className="text-center py-16">
-        <div className="text-6xl mb-4">✅</div>
+        <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-navy text-white flex items-center justify-center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="w-8 h-8">
+            <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+          </svg>
+        </div>
         <h3 className="text-2xl font-bold text-navy mb-3">문의가 접수되었습니다</h3>
         <p className="text-gray-600 mb-2">빠른 시일 내에 연락드리겠습니다. 감사합니다.</p>
         <p className="text-sm text-gray-400 mb-8">
@@ -309,7 +313,9 @@ export default function ContactForm() {
               : "border-gray-300 hover:border-navy hover:bg-gray-50"
           }`}
         >
-          <div className="text-2xl mb-1">📎</div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="w-7 h-7 mx-auto mb-1.5 text-gray-400">
+            <path strokeLinecap="round" strokeLinejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13" />
+          </svg>
           <p className="text-sm text-gray-500">
             클릭하거나 파일을 끌어다 놓으세요
           </p>
@@ -340,7 +346,9 @@ export default function ContactForm() {
                 className="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-base">📄</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="w-4 h-4 shrink-0 text-navy">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                  </svg>
                   <span className="truncate text-gray-700">{file.name}</span>
                   <span className="text-gray-400 shrink-0">{formatBytes(file.size)}</span>
                 </div>

@@ -181,15 +181,17 @@ function PortfolioCard({
           )}
           {/* 확대 힌트 */}
           <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/25 transition-colors z-20">
-            <span className="opacity-0 group-hover:opacity-100 transition-opacity w-11 h-11 rounded-full bg-white/90 text-navy flex items-center justify-center text-lg shadow-lg">
-              🔍
+            <span className="opacity-0 group-hover:opacity-100 transition-opacity w-11 h-11 rounded-full bg-white/90 text-navy flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6" />
+              </svg>
             </span>
           </span>
         </button>
       ) : (
         <div className="relative aspect-video bg-gray-100">
           <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400">
-            <span className="text-4xl mb-2">📷</span>
+            <PhotoIcon className="w-10 h-10 mb-2" />
             <span className="text-sm">이미지 준비중</span>
           </div>
         </div>
@@ -206,7 +208,9 @@ function PortfolioCard({
         </span>
         <h3 className="font-bold text-gray-900 mb-1">{item.title}</h3>
         <div className="flex items-center gap-3 mt-3 text-xs text-gray-400">
-          {item.location && <span>📍 {item.location}</span>}
+          {item.location && (
+            <span className="inline-flex items-center gap-1"><PinIcon />{item.location}</span>
+          )}
         </div>
       </div>
     </div>
@@ -307,11 +311,30 @@ function Lightbox({
             <p className="text-sm text-white/70 mt-1">{item.description}</p>
           )}
           <div className="flex items-center justify-center gap-3 mt-2 text-xs text-white/60">
-            {item.location && <span>📍 {item.location}</span>}
+            {item.location && (
+              <span className="inline-flex items-center gap-1"><PinIcon />{item.location}</span>
+            )}
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+    </svg>
+  );
+}
+
+function PhotoIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} className={className} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+    </svg>
   );
 }
 
@@ -333,7 +356,7 @@ function Watermark() {
 function EmptyState() {
   return (
     <div className="text-center py-24 text-gray-400">
-      <div className="text-6xl mb-4">📷</div>
+      <PhotoIcon className="w-14 h-14 mx-auto mb-4" />
       <p className="text-lg font-medium text-gray-500 mb-2">
         시공 사례를 추가해주세요
       </p>
