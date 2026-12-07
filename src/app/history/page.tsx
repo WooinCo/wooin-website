@@ -70,7 +70,7 @@ export default function History() {
         title="연혁"
         subtitle="설립부터 지금까지, (주)우인산업이 걸어온 길입니다."
         current="연혁"
-        imageSrc="/portfolio/3.png"
+        imageSrc="/images/banners/history.jpg"
       />
 
       <section className="py-24 md:py-32 bg-white">
