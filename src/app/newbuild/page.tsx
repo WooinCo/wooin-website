@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import { portfolioItems } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
-  title: "신축공사 | (주)우인산업",
+  title: "신축공사",
   description:
     "공장·창고·물류센터 신축 현장의 외벽·지붕 판넬, 창호, 철골 구조물 시공까지 — (주)우인산업이 전 공정을 직접 책임집니다.",
 };

@@ -4,7 +4,7 @@ import PageBanner from "@/components/PageBanner";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "협력사 | (주)우인산업",
+  title: "협력사",
   description: "우인산업의 협력기업 현황입니다.",
 };
 

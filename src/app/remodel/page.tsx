@@ -6,7 +6,7 @@ import Reveal from "@/components/Reveal";
 import { portfolioItems } from "@/lib/portfolio-data";
 
 export const metadata: Metadata = {
-  title: "증축·보수·리모델링 | (주)우인산업",
+  title: "증축·보수·리모델링",
   description:
     "운영 중인 건물의 증축·리모델링부터 노후 지붕·외벽의 누수·부식 보수까지 — (주)우인산업이 안전하게 책임 시공합니다.",
 };

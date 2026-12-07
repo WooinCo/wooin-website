@@ -4,7 +4,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "우인솔라루프 WP-sr330 | (주)우인산업",
+  title: "우인솔라루프 WP-sr330",
   description:
     "지붕방수와 태양광을 위한 완벽한 솔루션. 우인솔라루프 WP-sr330. 공장·물류창고 전문 시공업체 (주)우인산업.",
 };

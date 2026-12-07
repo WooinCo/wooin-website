@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
+import CountUp from "@/components/CountUp";
 import { youtubeVideos } from "@/lib/portfolio-data";
 
 /* ── 사업분야 카드 ── */
@@ -77,6 +78,33 @@ export default function Home() {
     <div>
 
       <HeroSlider />
+
+      {/* ═══════════════════════════════════════
+          STATS — 실적 숫자
+      ═══════════════════════════════════════ */}
+      <section className="bg-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-12 md:py-14">
+          <div className="grid grid-cols-3 divide-x divide-white/15">
+            {[
+              { to: new Date().getFullYear() - 2008, suffix: "년", label: "업력" },
+              { to: 500, suffix: "건+", label: "누적 시공" },
+              { to: 100, suffix: "%", label: "책임 완공" },
+            ].map((stat, i) => (
+              <div key={stat.label} className="text-center px-4 md:px-10">
+                <p
+                  className="font-black text-white leading-none"
+                  style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)" }}
+                >
+                  <CountUp to={stat.to} suffix={stat.suffix} duration={1.6} />
+                </p>
+                <p className="text-white/45 text-xs md:text-sm mt-2 tracking-widest uppercase font-bold">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ═══════════════════════════════════════
           WHAT WE DO — 사업분야
