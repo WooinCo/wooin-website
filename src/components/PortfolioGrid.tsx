@@ -136,7 +136,8 @@ function PortfolioCard({
           type="button"
           onClick={onOpen}
           onContextMenu={(e) => e.preventDefault()}
-          aria-label={`${item.title} 크게 보기`}
+          // 비포·애프터 카드는 화면에 보이는 글자(BEFORE·AFTER)까지 이름에 담기도록 내용으로 이름을 정한다
+          aria-label={item.beforeSrc ? undefined : `${item.title} 크게 보기`}
           className="relative aspect-video bg-gray-100 w-full block cursor-pointer overflow-hidden select-none"
         >
           {item.beforeSrc ? (
@@ -144,14 +145,15 @@ function PortfolioCard({
             <>
               {/* Before — 왼쪽 절반 */}
               <div className="absolute left-0 top-0 bottom-0 w-1/2 overflow-hidden">
-                <Image src={item.beforeSrc} alt="시공 전" fill className="object-cover" />
+                <Image src={item.beforeSrc} alt="" fill className="object-cover" />
               </div>
               {/* After — 오른쪽 절반 */}
               <div className="absolute right-0 top-0 bottom-0 w-1/2 overflow-hidden">
-                <Image src={item.src} alt="시공 후" fill className="object-cover" />
+                <Image src={item.src} alt="" fill className="object-cover" />
               </div>
               {/* 중앙 구분선 */}
               <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px bg-white/90 z-10" />
+              <span className="sr-only">{item.title} 시공 전후 사진 크게 보기 </span>
               <span className="absolute bottom-2 left-2.5 z-10 bg-black/55 text-white text-[10px] font-bold px-2 py-0.5 rounded-full tracking-widest">
                 BEFORE
               </span>
@@ -185,7 +187,7 @@ function PortfolioCard({
         </button>
       ) : (
         <div className="relative aspect-video bg-gray-100">
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400">
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500">
             <PhotoIcon className="w-10 h-10 mb-2" />
             <span className="text-sm">이미지 준비중</span>
           </div>
@@ -201,8 +203,8 @@ function PortfolioCard({
         >
           {item.category}
         </span>
-        <h3 className="font-bold text-gray-900 mb-1">{item.title}</h3>
-        <div className="flex items-center gap-3 mt-3 text-xs text-gray-400">
+        <h2 className="font-bold text-gray-900 mb-1">{item.title}</h2>
+        <div className="flex items-center gap-3 mt-3 text-xs text-gray-500">
           {item.location && (
             <span className="inline-flex items-center gap-1"><PinIcon />{item.location}</span>
           )}
@@ -301,7 +303,7 @@ function Lightbox({
           >
             {item.category}
           </span>
-          <h3 className="text-lg font-bold">{item.title}</h3>
+          <h2 className="text-lg font-bold">{item.title}</h2>
           {item.description && (
             <p className="text-sm text-white/70 mt-1">{item.description}</p>
           )}
@@ -350,7 +352,7 @@ function Watermark() {
 
 function EmptyState() {
   return (
-    <div className="text-center py-24 text-gray-400">
+    <div className="text-center py-24 text-gray-500">
       <PhotoIcon className="w-14 h-14 mx-auto mb-4" />
       <p className="text-lg font-medium text-gray-500 mb-2">
         시공 사례를 추가해 주세요

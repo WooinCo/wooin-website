@@ -173,7 +173,7 @@ export default function Solar() {
                           className="object-cover"
                         />
                       </div>
-                      <p className="text-center text-xs text-blue-100/50 py-2">결합 예시도</p>
+                      <p className="text-center text-xs text-blue-100/75 py-2">결합 예시도</p>
                     </div>
                     <div className="rounded-xl overflow-hidden bg-white/5 flex flex-col">
                       <div className="relative h-44 shrink-0">
@@ -185,7 +185,7 @@ export default function Solar() {
                           className="object-cover"
                         />
                       </div>
-                      <p className="text-center text-xs text-blue-100/50 py-2">시공 예시</p>
+                      <p className="text-center text-xs text-blue-100/75 py-2">시공 예시</p>
                     </div>
                   </div>
                 </div>
@@ -212,7 +212,7 @@ export default function Solar() {
                           className="object-cover"
                         />
                       </div>
-                      <p className="text-center text-xs text-blue-100/50 py-2">결합 예시도</p>
+                      <p className="text-center text-xs text-blue-100/75 py-2">결합 예시도</p>
                     </div>
                     <div className="rounded-xl overflow-hidden bg-white/5 flex flex-col">
                       <div className="relative h-44 shrink-0">
@@ -224,7 +224,7 @@ export default function Solar() {
                           className="object-cover"
                         />
                       </div>
-                      <p className="text-center text-xs text-blue-100/50 py-2">시공 예시</p>
+                      <p className="text-center text-xs text-blue-100/75 py-2">시공 예시</p>
                     </div>
                   </div>
                 </div>

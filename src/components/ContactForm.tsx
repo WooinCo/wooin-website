@@ -154,7 +154,7 @@ export default function ContactForm() {
         </div>
         <h3 className="text-2xl font-bold text-navy mb-3">문의가 접수되었습니다</h3>
         <p className="text-gray-600 mb-2">빠른 시일 내에 연락드리겠습니다. 감사합니다.</p>
-        <p className="text-sm text-gray-400 mb-8">
+        <p className="text-sm text-gray-500 mb-8">
           급한 문의는{" "}
           <a href="tel:031-662-7890" className="text-navy font-semibold">
             031-662-7890
@@ -189,10 +189,11 @@ export default function ContactForm() {
       {/* 이름 + 연락처 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
+          <label htmlFor="cf-name" className="block text-sm font-medium text-gray-700 mb-1.5">
             이름 <span className="text-red-500">*</span>
           </label>
           <input
+            id="cf-name"
             type="text"
             required
             placeholder="이름을 입력해 주세요"
@@ -202,10 +203,11 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
+          <label htmlFor="cf-phone" className="block text-sm font-medium text-gray-700 mb-1.5">
             연락처 <span className="text-red-500">*</span>
           </label>
           <input
+            id="cf-phone"
             type="tel"
             required
             placeholder="010-0000-0000"
@@ -218,10 +220,11 @@ export default function ContactForm() {
 
       {/* 이메일 */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">
-          이메일 <span className="text-gray-400 text-xs">(선택)</span>
+        <label htmlFor="cf-email" className="block text-sm font-medium text-gray-700 mb-1.5">
+          이메일 <span className="text-gray-500 text-xs">(선택)</span>
         </label>
         <input
+          id="cf-email"
           type="email"
           placeholder="이메일을 입력해 주세요"
           value={form.email}
@@ -233,10 +236,11 @@ export default function ContactForm() {
       {/* 공사종류 + 위치 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
+          <label htmlFor="cf-service" className="block text-sm font-medium text-gray-700 mb-1.5">
             공사 종류 <span className="text-red-500">*</span>
           </label>
           <select
+            id="cf-service"
             required
             value={form.serviceType}
             onChange={set("serviceType")}
@@ -263,10 +267,11 @@ export default function ContactForm() {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1.5">
-            공사 위치 <span className="text-gray-400 text-xs">(선택)</span>
+          <label htmlFor="cf-location" className="block text-sm font-medium text-gray-700 mb-1.5">
+            공사 위치 <span className="text-gray-500 text-xs">(선택)</span>
           </label>
           <input
+            id="cf-location"
             type="text"
             placeholder="예: 경기도 평택시"
             value={form.location}
@@ -278,10 +283,11 @@ export default function ContactForm() {
 
       {/* 문의 내용 */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+        <label htmlFor="cf-message" className="block text-sm font-medium text-gray-700 mb-1.5">
           문의 내용 <span className="text-red-500">*</span>
         </label>
         <textarea
+          id="cf-message"
           required
           rows={5}
           placeholder="공사 규모, 시공 면적, 요청 사항 등을 자세히 입력해 주세요"
@@ -293,9 +299,9 @@ export default function ContactForm() {
 
       {/* 파일 첨부 */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+        <label htmlFor="cf-files" className="block text-sm font-medium text-gray-700 mb-1.5">
           파일 첨부{" "}
-          <span className="text-gray-400 text-xs">(선택 · 이미지·PDF·도면 등 · 최대 50MB)</span>
+          <span className="text-gray-500 text-xs">(선택 · 이미지·PDF·도면 등 · 최대 50MB)</span>
         </label>
 
         {/* 드래그 앤 드롭 영역 */}
@@ -307,8 +313,9 @@ export default function ContactForm() {
             setDragOver(false);
             addFiles(e.dataTransfer.files);
           }}
-          onClick={() => fileInputRef.current?.click()}
-          className={`border-2 border-dashed rounded-xl px-4 py-6 text-center cursor-pointer transition-colors ${
+          // 키보드로 파일 입력에 초점을 두고 누르면 그 클릭이 여기로 올라오므로 중복으로 열지 않는다
+          onClick={(e) => { if (e.target !== fileInputRef.current) fileInputRef.current?.click(); }}
+          className={`border-2 border-dashed rounded-xl px-4 py-6 text-center cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-navy focus-within:ring-offset-2 ${
             dragOver
               ? "border-navy bg-blue-50"
               : "border-gray-300 hover:border-navy hover:bg-gray-50"
@@ -320,14 +327,15 @@ export default function ContactForm() {
           <p className="text-sm text-gray-500">
             클릭하거나 파일을 끌어다 놓으세요
           </p>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-gray-500 mt-1">
             JPG, PNG, PDF, DWG, XLSX 등 · 파일당 25MB 이하
           </p>
           <input
+            id="cf-files"
             ref={fileInputRef}
             type="file"
             multiple
-            className="hidden"
+            className="sr-only"
             accept="image/*,.pdf,.dwg,.dxf,.xlsx,.xls,.docx,.doc,.hwp,.zip"
             onChange={(e) => addFiles(e.target.files)}
           />
@@ -351,12 +359,12 @@ export default function ContactForm() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                   </svg>
                   <span className="truncate text-gray-700">{file.name}</span>
-                  <span className="text-gray-400 shrink-0">{formatBytes(file.size)}</span>
+                  <span className="text-gray-500 shrink-0">{formatBytes(file.size)}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => removeFile(i)}
-                  className="ml-2 text-gray-400 hover:text-red-500 transition-colors shrink-0 text-lg leading-none"
+                  className="ml-2 text-gray-500 hover:text-red-500 transition-colors shrink-0 text-lg leading-none"
                 >
                   ×
                 </button>
@@ -423,7 +431,7 @@ export default function ContactForm() {
           : "견적 문의 보내기"}
       </button>
 
-      <p className="text-center text-xs text-gray-400">* 표시는 필수 입력 항목입니다</p>
+      <p className="text-center text-xs text-gray-500">* 표시는 필수 입력 항목입니다</p>
     </form>
   );
 }

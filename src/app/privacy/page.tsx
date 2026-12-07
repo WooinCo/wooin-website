@@ -172,7 +172,7 @@ export default function Privacy() {
               있으며, 개인정보 보호를 위해 어떠한 조치가 취해지고 있는지
               알려 드립니다.
             </p>
-            <p className="text-gray-400 text-sm mt-4">
+            <p className="text-gray-500 text-sm mt-4">
               시행일자: 2026년 12월 7일
             </p>
           </Reveal>

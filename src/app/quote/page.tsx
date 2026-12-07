@@ -69,7 +69,7 @@ export default function QuotePage() {
           <h2 className="text-xl font-extrabold text-gray-900 mb-1">
             견적 문의하기
           </h2>
-          <p className="text-sm text-gray-400 mb-7">아래 정보를 입력해 주세요.</p>
+          <p className="text-sm text-gray-500 mb-7">아래 정보를 입력해 주세요.</p>
           <ContactForm />
         </div>
 
@@ -102,12 +102,12 @@ export default function QuotePage() {
                   {info.value}
                 </div>
               )}
-              <div className="text-xs text-gray-400 mt-1.5">{info.desc}</div>
+              <div className="text-xs text-gray-500 mt-1.5">{info.desc}</div>
             </div>
           ))}
         </div>
 
-        <p className="text-center text-xs text-gray-400 mt-10">
+        <p className="text-center text-xs text-gray-500 mt-10">
           © (주)우인산업 WOOIN Construction Industry
         </p>
       </main>

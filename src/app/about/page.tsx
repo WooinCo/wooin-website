@@ -80,7 +80,7 @@ export default function About() {
                 <p>앞으로도 변함없는 신뢰로 보답하겠습니다. 감사합니다.</p>
               </div>
               <div className="mt-8 pt-6 border-t border-gray-100">
-                <span className="text-gray-400 text-sm">(주)우인산업 대표이사</span>
+                <span className="text-gray-500 text-sm">(주)우인산업 대표이사</span>
                 <div className="text-xl font-extrabold text-navy mt-0.5">
                   조 안 다
                 </div>

@@ -55,7 +55,7 @@ export function ProductCard({
             className={`text-xs font-bold tabular-nums tracking-widest ${
               isDark
                 ? "text-sky/70 group-hover:text-sky"
-                : "text-navy/40 group-hover:text-sky"
+                : "text-navy/70 group-hover:text-sky"
             }`}
           >
             No. {String(pi + 1).padStart(2, "0")}
@@ -65,7 +65,7 @@ export function ProductCard({
               className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
                 isDark
                   ? "bg-white/10 text-white/70"
-                  : "bg-white text-navy/60 group-hover:bg-white/20 group-hover:text-white"
+                  : "bg-white text-navy/80 group-hover:bg-white/20 group-hover:text-white"
               }`}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-3 h-3" aria-hidden="true">

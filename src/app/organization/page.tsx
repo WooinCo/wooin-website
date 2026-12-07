@@ -30,14 +30,14 @@ export default function Organization() {
             </h2>
           </Reveal>
 
-          <p className="lg:hidden text-center text-xs text-gray-400 mb-3">
+          <p className="lg:hidden text-center text-xs text-gray-500 mb-3">
             ← 옆으로 스크롤하면 전체 조직도를 볼 수 있어요 →
           </p>
           <OrganizationChart />
 
           {/* 약어 안내 */}
           <Reveal>
-            <div className="mt-10 text-xs text-gray-400 leading-relaxed max-w-2xl mx-auto text-center">
+            <div className="mt-10 text-xs text-gray-500 leading-relaxed max-w-2xl mx-auto text-center">
               <p>* AM : Account Management (고객 관리 중심 일반 영업)</p>
               <p>* TS : Technical Sales (기술 중심 영업)</p>
               <p>

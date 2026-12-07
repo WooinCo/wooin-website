@@ -75,7 +75,7 @@ export default function Partners() {
                       {partner.name}
                     </p>
                     {partner.group && (
-                      <p className="text-xs text-gray-400 mt-0.5">{partner.group}</p>
+                      <p className="text-xs text-gray-500 mt-0.5">{partner.group}</p>
                     )}
                   </div>
                 </div>
