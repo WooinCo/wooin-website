@@ -1,7 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { put } from "@vercel/blob";
 
 export const runtime = "nodejs";
+
+async function saveInquiry(inquiry: Record<string, unknown>): Promise<boolean> {
+  try {
+    const now = new Date();
+    // sv-SE 로캘은 "YYYY-MM-DD HH:MM:SS" 형식이라 날짜별 폴더·시각 파일명으로 쓰기 좋다
+    const [day, time] = now
+      .toLocaleString("sv-SE", { timeZone: "Asia/Seoul" })
+      .split(" ");
+    await put(
+      `inquiries/${day}/${time.replace(/:/g, "")}.json`,
+      JSON.stringify({ receivedAt: now.toISOString(), ...inquiry }, null, 2),
+      {
+        access: "private",
+        contentType: "application/json; charset=utf-8",
+        addRandomSuffix: true,
+      }
+    );
+    return true;
+  } catch (err) {
+    console.error("Inquiry backup save failed:", err);
+    return false;
+  }
+}
 
 interface UploadedFile {
   name: string;
@@ -74,20 +98,31 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) {
-      console.error("RESEND_API_KEY is not set");
-      return NextResponse.json(
-        { error: "메일 설정 오류가 발생했습니다. 잠시 후 다시 시도해주세요." },
-        { status: 500 }
-      );
-    }
-    const resend = new Resend(apiKey);
-
     // 첨부파일은 서버를 거치지 않고 브라우저에서 Vercel Blob으로 바로 업로드됨.
     // 여기선 그 결과 URL만 받아 메일 본문에 다운로드 링크로 넣는다
     // (직접 첨부하지 않으므로 서버리스 함수 요청 본문 크기 제한에 걸리지 않음).
     const uploadedFiles = Array.isArray(files) ? files : [];
+
+    // 메일 설정이 깨져도 문의가 사라지지 않도록, 발송 전에 먼저 Blob에 저장한다.
+    const saved = await saveInquiry({
+      name, phone, email, serviceType, location: location || "", message, files: uploadedFiles,
+    });
+    const mailFailed = (status: number, fallback: string) =>
+      NextResponse.json(
+        {
+          error: saved
+            ? "문의 내용은 저장되었지만 담당자 알림 메일을 보내지 못했습니다."
+            : fallback,
+        },
+        { status }
+      );
+
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error("RESEND_API_KEY is not set");
+      return mailFailed(500, "메일 설정 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    }
+    const resend = new Resend(apiKey);
 
     const toList = (process.env.EMAIL_TO || "info@wooin-j.co.kr")
       .split(",")
@@ -158,10 +193,7 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error("Resend error:", error);
-      return NextResponse.json(
-        { error: "메일 발송에 실패했습니다." },
-        { status: 500 }
-      );
+      return mailFailed(500, "메일 발송에 실패했습니다.");
     }
 
     return NextResponse.json({ success: true });
