@@ -38,8 +38,8 @@ export default function Organization() {
           {/* 약어 안내 */}
           <Reveal>
             <div className="mt-10 text-xs text-gray-400 leading-relaxed max-w-2xl mx-auto text-center">
-              <p>* AM : Account Management (고객관리 중심 일반영업)</p>
-              <p>* TS : Technical Sales (기술중심영업)</p>
+              <p>* AM : Account Management (고객 관리 중심 일반 영업)</p>
+              <p>* TS : Technical Sales (기술 중심 영업)</p>
               <p>
                 * marcom : Marketing Communication (마케팅 목적 달성을 위한
                 고객 및 대중과의 모든 홍보, 소통 활동)

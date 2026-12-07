@@ -62,13 +62,16 @@ export function ProductCard({
           </p>
           {hasImage && (
             <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+              className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
                 isDark
                   ? "bg-white/10 text-white/70"
                   : "bg-white text-navy/60 group-hover:bg-white/20 group-hover:text-white"
               }`}
             >
-              📷 이미지 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-3 h-3" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+              </svg>
+              이미지 보기
             </span>
           )}
         </div>

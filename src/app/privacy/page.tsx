@@ -44,7 +44,7 @@ export default function Privacy() {
         <p>
           회사는 개인정보 수집 및 이용 목적이 달성된 후에는 해당 정보를
           지체 없이 파기합니다. 다만 관계 법령에 따라 보존할 필요가 있는
-          경우 회사는 관계 법령에서 정한 일정 기간 동안 회원정보를
+          경우 회사는 관계 법령에서 정한 일정 기간 동안 개인정보를
           보관합니다. 견적문의 관련 정보는 문의 처리 완료 후 최대 1년간
           보관 후 파기함을 원칙으로 합니다.
         </p>
@@ -126,10 +126,10 @@ export default function Privacy() {
       body: (
         <div className="rounded-2xl bg-mist p-6">
           <p className="font-bold text-gray-800 mb-2">
-            개인정보 보호책임자 : 대표이사 조안다
+            개인정보 보호책임자: 대표이사 조안다
           </p>
-          <p>전화번호 : 031-662-7890</p>
-          <p>이메일 : info@wooin-j.co.kr</p>
+          <p>전화번호: 031-662-7890</p>
+          <p>이메일: info@wooin-j.co.kr</p>
           <p className="mt-3 text-gray-500 text-xs">
             이용자는 회사의 서비스를 이용하며 발생한 모든 개인정보 관련 문의,
             불만처리 등을 위 연락처로 문의하실 수 있습니다.
@@ -171,7 +171,7 @@ export default function Privacy() {
               알려드립니다.
             </p>
             <p className="text-gray-400 text-sm mt-4">
-              시행일자 : 2026년 8월 25일
+              시행일자: 2026년 8월 25일
             </p>
           </Reveal>
 

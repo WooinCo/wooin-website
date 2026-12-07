@@ -22,7 +22,7 @@ const partners: Partner[] = [
   { name: "(주) 동원건설산업", group: "동원그룹", logo: "/partners/dongwon.png", scale: 0.91 },
   { name: "(주) 아이마켓코리아", group: null, logo: "/partners/imarketkorea.png", scale: 1.13 },
   { name: "아벤종합건설(주)", group: "동아쏘시오그룹", logo: "/partners/aben.png", scale: 0.98 },
-  { name: "(주) 벨이앤씨", group: "중근당그룹", logo: "/partners/bell.gif", scale: 0.82 },
+  { name: "(주) 벨이앤씨", group: "종근당그룹", logo: "/partners/bell.gif", scale: 0.82 },
   { name: "(주) 화성산업", group: null, logo: "/partners/hwasung-logo.png", scale: 1.09 },
   { name: "(주) 보미건설", group: null, logo: "/partners/bomi-logo.png", scale: 1.06 },
   { name: "(주) 세웅종합건설", group: null, logo: "/partners/sewoong.png", scale: 0.67 },

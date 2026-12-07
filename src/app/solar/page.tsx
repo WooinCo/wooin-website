@@ -6,14 +6,14 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "우인솔라루프 WP-sr330",
   description:
-    "지붕방수와 태양광을 위한 완벽한 솔루션. 우인솔라루프 WP-sr330. 공장·물류창고 전문 시공업체 (주)우인산업.",
+    "지붕 방수와 태양광을 위한 완벽한 솔루션. 우인솔라루프 WP-sr330. 공장·물류창고 전문 시공업체 (주)우인산업.",
 };
 
 const features = [
   {
     icon: "🔩",
-    title: "볼트레스 구조",
-    desc: "볼트의 외부노출이 없어 지붕 패널의 구조적 누수 문제를 원천 해결합니다.",
+    title: "볼트리스 구조",
+    desc: "볼트의 외부 노출이 없어 지붕 패널의 구조적 누수 문제를 원천 해결합니다.",
   },
   {
     icon: "⚡",
@@ -23,7 +23,7 @@ const features = [
   {
     icon: "🏭",
     title: "현장 생산 시공",
-    desc: "성형기를 직접 보유하여 현장에서 바로 생산, NON STOP 시공이 가능합니다.",
+    desc: "성형기를 직접 보유하여 현장에서 바로 생산, NON-STOP 시공이 가능합니다.",
   },
   {
     icon: "🛡️",
@@ -88,12 +88,12 @@ export default function Solar() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <span className="text-white/90 text-sm font-medium">
-                공장·물류창고 전문 시공업체 Since 2018
+                공장·물류창고 전문 시공업체 Since 2008
               </span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight tracking-tight">
-              지붕방수와 태양광을
+              지붕 방수와 태양광을
               <br />
               위한{" "}
               <span className="text-sky">완벽한 솔루션</span>
@@ -355,7 +355,7 @@ export default function Solar() {
                     desc: "강력한 고정력으로 강풍·폭설에도 흔들리지 않습니다.",
                   },
                   {
-                    title: "볼트레스",
+                    title: "볼트리스",
                     desc: "볼트의 외부 노출이 없어 지붕 패널의 구조적 누수 문제를 해결합니다.",
                   },
                   {
@@ -393,7 +393,7 @@ export default function Solar() {
             </h2>
             <p className="text-gray-500 mt-4 text-lg">
               <strong className="text-navy">빠른 시공</strong>의 차이는{" "}
-              <strong className="text-navy">장비보유</strong>에서 시작됩니다.
+              <strong className="text-navy">장비 보유</strong>에서 시작됩니다.
             </p>
           </Reveal>
 
@@ -570,7 +570,7 @@ export default function Solar() {
             </Reveal>
           </div>
 
-          {/* 아래에선 생산, 위에선 시공 — NON STOP */}
+          {/* 아래에선 생산, 위에선 시공 — NON-STOP */}
           <Reveal className="mt-16">
             <div className="rounded-3xl bg-white/5 border border-white/10 p-8 md:p-10">
               <div className="text-center mb-8">
@@ -584,7 +584,7 @@ export default function Solar() {
                 </h3>
                 <p className="text-blue-100/60 text-sm mt-3">
                   아래에서 공장이 가동 중이어도 위에서 시공이 가능합니다.<br />
-                  철거 없는 NON STOP 시공으로 업무 중단 없이 완공합니다.
+                  철거 없는 NON-STOP 시공으로 업무 중단 없이 완공합니다.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
