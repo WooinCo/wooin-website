@@ -49,7 +49,7 @@ export default function CertificateGallery() {
             />
           </div>
           <p className="mt-2.5 text-sm font-bold text-gray-800">{cert.title}</p>
-          <p className="text-xs text-gray-400">{cert.desc}</p>
+          <p className="text-xs text-gray-500">{cert.desc}</p>
         </div>
       ))}
     </div>

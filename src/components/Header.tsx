@@ -199,7 +199,7 @@ export default function Header() {
                                 : "px-2 min-w-[148px]"
                             }
                           >
-                            <p className="px-3 pt-2 pb-1 text-[0.7rem] font-bold tracking-wider text-gray-400">
+                            <p className="px-3 pt-2 pb-1 text-[0.7rem] font-bold tracking-wider text-gray-500">
                               {col.title}
                             </p>
                             {col.items.map((item) => {
@@ -212,7 +212,7 @@ export default function Header() {
                                   className={`flex items-center gap-1.5 pl-5 pr-3 py-1.5 text-xs rounded-lg transition-colors ${
                                     cActive
                                       ? "text-navy font-semibold"
-                                      : "text-gray-400 hover:text-navy"
+                                      : "text-gray-500 hover:text-navy"
                                   }`}
                                 >
                                   <span className="text-gray-300">└</span>
@@ -383,7 +383,7 @@ export default function Header() {
                     <div className="pl-3 py-1">
                       {link.mega.map((col) => (
                         <div key={col.title} className="mb-1">
-                          <p className="px-4 pt-2 pb-1 text-[0.7rem] font-bold tracking-wider text-gray-400">
+                          <p className="px-4 pt-2 pb-1 text-[0.7rem] font-bold tracking-wider text-gray-500">
                             {col.title}
                           </p>
                           {col.items.map((item) => (

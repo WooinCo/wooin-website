@@ -98,7 +98,7 @@ export default function Home() {
                 >
                   <CountUp to={stat.to} suffix={stat.suffix} duration={1.6} />
                 </p>
-                <p className="text-white/45 text-xs md:text-sm mt-2 tracking-normal md:tracking-widest whitespace-nowrap uppercase font-bold">
+                <p className="text-white/70 text-xs md:text-sm mt-2 tracking-normal md:tracking-widest whitespace-nowrap uppercase font-bold">
                   {stat.label}
                 </p>
               </div>
@@ -257,7 +257,7 @@ export default function Home() {
                   >
                     <Image
                       src={item.img}
-                      alt={item.title}
+                      alt=""
                       fill
                       className="object-cover group-hover:scale-[1.04] transition-transform duration-700"
                       sizes="(max-width: 768px) 100vw, 35vw"
@@ -293,7 +293,7 @@ export default function Home() {
                 >
                   영상으로 보는<br />우인산업
                 </h2>
-                <p className="text-blue-100/50 text-sm mt-4">
+                <p className="text-blue-100/70 text-sm mt-4">
                   현장의 모습을 영상으로 확인해 보세요.
                 </p>
               </Reveal>

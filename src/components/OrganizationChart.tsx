@@ -135,7 +135,14 @@ export default function OrganizationChart() {
   }, [byId]);
 
   return (
-    <div ref={wrapRef} className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+    <div
+      ref={wrapRef}
+      // 키보드로도 옆으로 스크롤할 수 있도록 초점을 받게 한다
+      tabIndex={0}
+      role="region"
+      aria-label="조직도"
+      className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 focus-visible:outline-2 focus-visible:outline-navy"
+    >
       <svg
         viewBox={`0 0 ${maxX} ${maxY}`}
         width={maxX}

@@ -126,6 +126,7 @@ export default function Products() {
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-14 pb-6 border-b border-current/10">
                   <div className="flex items-center gap-5">
                     <span
+                      aria-hidden="true"
                       className={`text-6xl md:text-7xl font-black leading-none select-none ${
                         isDark ? "text-white/10" : "text-gray-900/[0.06]"
                       }`}
@@ -151,7 +152,7 @@ export default function Products() {
                   </div>
                   <p
                     className={`text-sm md:text-base ${
-                      isDark ? "text-blue-200/60" : "text-gray-400"
+                      isDark ? "text-blue-200/60" : "text-gray-500"
                     }`}
                   >
                     {cat.desc}

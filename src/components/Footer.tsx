@@ -120,7 +120,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-blue-300/50 text-xs">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-blue-200/70 text-xs">
           <span>
             © {new Date().getFullYear()} (주)우인산업 WOOIN Construction
             Industry. All rights reserved.

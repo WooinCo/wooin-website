@@ -129,6 +129,9 @@ export default function HeroSlider() {
           {slides.map((slide, i) => (
             <div
               key={i}
+              // 보이지 않는 슬라이드의 제목·버튼은 화면 낭독기와 키보드 이동에서 뺀다
+              aria-hidden={i !== current}
+              inert={i !== current}
               className="transition-all duration-700"
               style={{
                 opacity: i === current ? 1 : 0,

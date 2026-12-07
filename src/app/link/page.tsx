@@ -66,7 +66,7 @@ function LinkButton({ link }: { link: LinkItem }) {
       {link.sub && (
         <span
           className={`block text-xs mt-0.5 ${
-            link.primary ? "text-blue-100/70" : "text-gray-400"
+            link.primary ? "text-blue-100/70" : "text-gray-500"
           }`}
         >
           {link.sub}
@@ -188,12 +188,12 @@ export default function LinkPage() {
 
           {/* 푸터 */}
           <div className="mt-8 flex flex-col items-center gap-1.5">
-            <p className="text-center text-xs text-gray-400">
+            <p className="text-center text-xs text-gray-500">
               © (주)우인산업 WOOIN Construction Industry
             </p>
             <a
               href="/privacy"
-              className="text-xs text-gray-400 underline underline-offset-2 hover:text-gray-600 transition-colors"
+              className="text-xs text-gray-500 underline underline-offset-2 hover:text-gray-600 transition-colors"
             >
               개인정보 처리방침
             </a>
