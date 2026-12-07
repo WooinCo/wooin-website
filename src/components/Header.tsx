@@ -119,7 +119,7 @@ function Caret({ className = "" }: { className?: string }) {
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [mobileSubOpen, setMobileSubOpen] = useState(false);
+  const [mobileOpenLabel, setMobileOpenLabel] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
@@ -135,7 +135,7 @@ export default function Header() {
 
   useEffect(() => {
     setIsMenuOpen(false);
-    setMobileSubOpen(false);
+    setMobileOpenLabel(null);
   }, [pathname]);
 
   return (
@@ -293,7 +293,9 @@ export default function Header() {
                   transparent ? "text-white" : "text-navy"
                 }`}
               >
-                <span className="text-base">☎</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-4 h-4 shrink-0">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                </svg>
                 031-662-7890
               </a>
             </div>
@@ -354,11 +356,12 @@ export default function Header() {
             if (link.mega) {
               const subHrefs = link.mega.flatMap((col) => col.items.map((i) => i.href.split("#")[0]));
               const active = pathname === link.href || subHrefs.includes(pathname);
+              const isOpen = mobileOpenLabel === link.label;
               return (
                 <div key={link.label}>
                   <button
-                    onClick={() => setMobileSubOpen(!mobileSubOpen)}
-                    aria-expanded={mobileSubOpen}
+                    onClick={() => setMobileOpenLabel(isOpen ? null : link.label)}
+                    aria-expanded={isOpen}
                     className={`w-full flex items-center justify-between px-4 py-3 text-[0.95rem] font-semibold rounded-lg transition-colors ${
                       active
                         ? "text-navy bg-sky"
@@ -368,13 +371,13 @@ export default function Header() {
                     {link.label}
                     <Caret
                       className={`transition-transform duration-200 ${
-                        mobileSubOpen ? "rotate-180" : ""
+                        isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   <div
                     className={`overflow-hidden transition-all duration-300 ${
-                      mobileSubOpen ? "max-h-96" : "max-h-0"
+                      isOpen ? "max-h-96" : "max-h-0"
                     }`}
                   >
                     <div className="pl-3 py-1">
@@ -417,9 +420,12 @@ export default function Header() {
           })}
           <a
             href="tel:031-662-7890"
-            className="block mt-2 px-4 py-3 text-center text-sm font-bold text-white bg-navy rounded-lg"
+            className="mt-2 flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-navy rounded-lg"
           >
-            ☎ 031-662-7890 견적문의
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-4 h-4 shrink-0">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+            </svg>
+            031-662-7890 전화문의
           </a>
         </nav>
       </div>
