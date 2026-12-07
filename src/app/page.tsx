@@ -3,6 +3,7 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
 import CountUp from "@/components/CountUp";
+import YouTubeLite from "@/components/YouTubeLite";
 import { youtubeVideos } from "@/lib/portfolio-data";
 
 /* ── 사업분야 카드 ── */
@@ -300,12 +301,10 @@ export default function Home() {
               {/* 오른쪽: 유튜브 */}
               <Reveal delay={0.1} className="flex-1 w-full">
                 <div className="aspect-video overflow-hidden shadow-2xl">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${youtubeVideos[0].id}`}
+                  <YouTubeLite
+                    id={youtubeVideos[0].id}
                     title={youtubeVideos[0].title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                    allowFullScreen
-                    className="w-full h-full"
+                    sizes="(max-width: 768px) 100vw, 60vw"
                   />
                 </div>
               </Reveal>

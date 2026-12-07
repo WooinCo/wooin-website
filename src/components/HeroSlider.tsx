@@ -7,6 +7,8 @@ import Link from "next/link";
 type Slide = {
   img?: string;
   video?: string;
+  poster?: string;
+  rate?: number;
   label: string;
   title: string;
   sub: string;
@@ -21,12 +23,16 @@ const slides: Slide[] = [
   },
   {
     video: "/images/hero-video.mp4",
+    poster: "/images/hero-video-poster.webp",
+    rate: 0.25,
     label: "신축 · 증축 · 리모델링",
     title: "규모와 용도에 맞는\n최적의 솔루션",
     sub: "현장을 아는 경험으로 최적의 시공 계획을 제시합니다.",
   },
   {
     video: "/images/hero-video-2.mp4",
+    poster: "/images/hero-video-2-poster.webp",
+    rate: 0.4,
     label: "태양광(솔라루프)",
     title: "지붕 위의 태양광,\n새로운 가능성",
     sub: "지붕재를 활용한 태양광 시스템 통합 시공.",
@@ -36,7 +42,12 @@ const slides: Slide[] = [
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // 동작 줄이기·데이터 절약 설정이면 영상 대신 정지 화면만 보여준다 (렌더링에는 쓰지 않아 하이드레이션과 무관)
+  const [motionOk] = useState(() => {
+    if (typeof window === "undefined") return true;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !conn?.saveData;
+  });
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([null, null, null]);
 
   const goTo = useCallback((idx: number) => {
@@ -47,24 +58,27 @@ export default function HeroSlider() {
     setCurrent((c) => (c + 1) % slides.length);
   }, []);
 
-  // 이미지 슬라이드만 타이머로 전환 — 비디오는 onEnded로 처리
+  // 영상 슬라이드는 보통 onEnded로 넘어가지만, 절전 모드 등으로 재생이 막혀도 멈추지 않게 상한을 둔다
   useEffect(() => {
     if (paused) return;
-    if (slides[current].video) return;
-    timerRef.current = setTimeout(next, 5500);
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, [current, paused, next]);
+    const ms = slides[current].video && motionOk ? 9000 : 5500;
+    const timer = setTimeout(next, ms);
+    return () => clearTimeout(timer);
+  }, [current, paused, next, motionOk]);
 
-  // 슬라이드 전환 시 해당 비디오 처음부터 재생
+  // 현재 슬라이드의 영상만 받아서 재생하고 나머지는 멈춘다 (처음 접속 때 영상을 내려받지 않음)
   useEffect(() => {
-    const video = videoRefs.current[current];
-    if (video && slides[current].video) {
-      video.currentTime = 0;
-      video.play().catch(() => {});
-    }
-  }, [current]);
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+      if (i === current && motionOk) {
+        video.defaultPlaybackRate = video.playbackRate = slides[i].rate ?? 1;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [current, motionOk]);
 
   return (
     <section
@@ -82,13 +96,13 @@ export default function HeroSlider() {
           {slide.video ? (
             <video
               src={slide.video}
-              autoPlay
+              poster={i === current || i === (current + 1) % slides.length ? slide.poster : undefined}
+              preload="none"
               muted
               playsInline
               className="w-full h-full object-cover object-center"
               ref={(el) => {
                 videoRefs.current[i] = el;
-                if (el) el.playbackRate = i === 1 ? 0.25 : 0.4;
               }}
               onEnded={() => { if (!paused) next(); }}
             />
@@ -158,7 +172,8 @@ export default function HeroSlider() {
       </div>
 
       {/* ── 하단 바: Pause + 슬라이드 인디케이터 ── */}
-      <div className="absolute bottom-10 left-8 md:left-16 lg:left-24 z-20 flex items-center gap-5">
+      {/* 모바일 하단 고정 상담 바(높이 56px)에 가리지 않도록 모바일에서는 위로 올린다 */}
+      <div className="absolute bottom-20 lg:bottom-10 left-8 md:left-16 lg:left-24 z-20 flex items-center gap-5">
         {/* Pause / Play */}
         <button
           onClick={() => setPaused((p) => !p)}

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import YouTubeLite from "@/components/YouTubeLite";
 import {
   portfolioItems,
   portfolioCategories,
@@ -128,13 +129,7 @@ function PortfolioCard({
       {/* 미디어 영역 */}
       {item.type === "youtube" && item.src ? (
         <div className="relative aspect-video bg-gray-100">
-          <iframe
-            src={`https://www.youtube.com/embed/${item.src}`}
-            title={item.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-            allowFullScreen
-            className="absolute inset-0 w-full h-full"
-          />
+          <YouTubeLite id={item.src} title={item.title} sizes="(max-width: 768px) 100vw, 33vw" />
         </div>
       ) : isImage ? (
         <button
