@@ -8,6 +8,15 @@ interface UploadedFile {
   url: string;
 }
 
+function esc(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -95,7 +104,7 @@ export async function POST(request: NextRequest) {
               const proxyUrl = `${origin}/api/attachment?url=${encodeURIComponent(
                 f.url
               )}&name=${encodeURIComponent(f.name)}`;
-              return `<a href="${proxyUrl}" style="color:#1c3177;text-decoration:underline;" target="_blank" rel="noopener noreferrer">📎 ${f.name}</a>`;
+              return `<a href="${proxyUrl}" style="color:#1c3177;text-decoration:underline;" target="_blank" rel="noopener noreferrer">📎 ${esc(f.name)}</a>`;
             })
             .join("<br/>")
         : "없음";
@@ -113,23 +122,23 @@ export async function POST(request: NextRequest) {
           <table style="width:100%;border-collapse:collapse;">
             <tr style="background:#f3f6ff;">
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;width:120px;">이름</td>
-              <td style="padding:10px 14px;">${name}</td>
+              <td style="padding:10px 14px;">${esc(name)}</td>
             </tr>
             <tr>
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;">연락처</td>
-              <td style="padding:10px 14px;">${phone}</td>
+              <td style="padding:10px 14px;">${esc(phone)}</td>
             </tr>
             <tr style="background:#f3f6ff;">
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;">이메일</td>
-              <td style="padding:10px 14px;">${email}</td>
+              <td style="padding:10px 14px;">${esc(email)}</td>
             </tr>
             <tr>
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;">공사 종류</td>
-              <td style="padding:10px 14px;">${serviceType}</td>
+              <td style="padding:10px 14px;">${esc(serviceType)}</td>
             </tr>
             <tr style="background:#f3f6ff;">
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;">공사 위치</td>
-              <td style="padding:10px 14px;">${location || "-"}</td>
+              <td style="padding:10px 14px;">${esc(location || "-")}</td>
             </tr>
             <tr>
               <td style="padding:10px 14px;font-weight:bold;color:#1c3177;">첨부파일</td>
@@ -138,7 +147,7 @@ export async function POST(request: NextRequest) {
           </table>
           <div style="margin-top:20px;background:#f9fafb;border-radius:8px;padding:16px;">
             <p style="font-weight:bold;color:#1c3177;margin:0 0 8px;">문의 내용</p>
-            <p style="margin:0;white-space:pre-wrap;color:#374151;">${message}</p>
+            <p style="margin:0;white-space:pre-wrap;color:#374151;">${esc(message)}</p>
           </div>
           <p style="margin-top:24px;font-size:12px;color:#9ca3af;">
             접수 시각: ${new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })}

@@ -86,9 +86,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-12 md:py-14">
           <div className="grid grid-cols-3 divide-x divide-white/15">
             {[
-              { to: new Date().getFullYear() - 2008, suffix: "년", label: "업력" },
+              { to: new Date().getFullYear() - 2008, suffix: "년", label: "2008년 창업" },
               { to: 500, suffix: "건+", label: "누적 시공" },
-              { to: 100, suffix: "%", label: "책임 완공" },
+              { to: 3, suffix: "종", label: "ISO 인증" },
             ].map((stat, i) => (
               <div key={stat.label} className="text-center px-2 md:px-10">
                 <p
@@ -97,7 +97,7 @@ export default function Home() {
                 >
                   <CountUp to={stat.to} suffix={stat.suffix} duration={1.6} />
                 </p>
-                <p className="text-white/45 text-xs md:text-sm mt-2 tracking-widest uppercase font-bold">
+                <p className="text-white/45 text-xs md:text-sm mt-2 tracking-normal md:tracking-widest whitespace-nowrap uppercase font-bold">
                   {stat.label}
                 </p>
               </div>
