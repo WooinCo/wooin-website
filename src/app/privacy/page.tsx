@@ -3,8 +3,8 @@ import PageBanner from "@/components/PageBanner";
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "개인정보처리방침",
-  description: "(주)우인산업 개인정보처리방침입니다.",
+  title: "개인정보 처리방침",
+  description: "(주)우인산업 개인정보 처리방침입니다.",
 };
 
 export default function Privacy() {
@@ -14,7 +14,7 @@ export default function Privacy() {
       body: (
         <>
           <p>
-            (주)우인산업(이하 &lsquo;회사&rsquo;)은 온라인 견적문의 접수를 위해
+            (주)우인산업(이하 &lsquo;회사&rsquo;)은 온라인 견적 문의 접수를 위해
             아래와 같은 개인정보를 수집합니다.
           </p>
           <ul className="list-disc pl-5 mt-3 space-y-1">
@@ -32,7 +32,7 @@ export default function Privacy() {
       title: "2. 개인정보의 수집 및 이용 목적",
       body: (
         <p>
-          수집한 개인정보는 견적문의 상담 및 답변, 공사 견적 안내, 문의
+          수집한 개인정보는 견적 문의 상담 및 답변, 공사 견적 안내, 문의
           내용 확인을 위한 연락 목적으로만 이용하며, 명시한 목적 범위를
           초과하여 이용하지 않습니다.
         </p>
@@ -45,7 +45,7 @@ export default function Privacy() {
           회사는 개인정보 수집 및 이용 목적이 달성된 후에는 해당 정보를
           지체 없이 파기합니다. 다만 관계 법령에 따라 보존할 필요가 있는
           경우 회사는 관계 법령에서 정한 일정 기간 동안 개인정보를
-          보관합니다. 견적문의 관련 정보는 문의 처리 완료 후 최대 1년간
+          보관합니다. 견적 문의 관련 정보는 문의 처리 완료 후 최대 1년간
           보관 후 파기함을 원칙으로 합니다.
         </p>
       ),
@@ -65,7 +65,7 @@ export default function Privacy() {
       body: (
         <>
           <p>
-            회사는 원활한 견적문의 처리를 위해 아래와 같이 개인정보 처리업무를
+            회사는 원활한 견적 문의 처리를 위해 아래와 같이 개인정보 처리업무를
             외부 업체에 위탁하여 운영하고 있습니다.
           </p>
           <div className="mt-3 overflow-x-auto">
@@ -84,13 +84,13 @@ export default function Privacy() {
                 <tr>
                   <td className="p-3 border border-gray-200">Resend, Inc.</td>
                   <td className="p-3 border border-gray-200">
-                    견적문의 접수 시 이메일 발송 대행
+                    견적 문의 접수 시 이메일 발송 대행
                   </td>
                 </tr>
                 <tr>
                   <td className="p-3 border border-gray-200">Vercel Inc.</td>
                   <td className="p-3 border border-gray-200">
-                    웹사이트 호스팅, 견적문의 내용 및 첨부파일 저장
+                    웹사이트 호스팅, 견적 문의 내용 및 첨부파일 저장
                   </td>
                 </tr>
               </tbody>
@@ -138,10 +138,10 @@ export default function Privacy() {
       ),
     },
     {
-      title: "9. 개인정보처리방침의 변경",
+      title: "9. 개인정보 처리방침의 변경",
       body: (
         <p>
-          이 개인정보처리방침은 법령·정책 또는 보안 기술의 변경에 따라
+          이 개인정보 처리방침은 법령·정책 또는 보안 기술의 변경에 따라
           내용의 추가·삭제 및 수정이 있을 시에는 변경사항의 시행 7일
           전부터 홈페이지 공지사항을 통하여 고지합니다.
         </p>
@@ -153,9 +153,9 @@ export default function Privacy() {
     <div>
       <PageBanner
         eyebrow="Privacy Policy"
-        title="개인정보처리방침"
+        title="개인정보 처리방침"
         subtitle="(주)우인산업은 이용자의 개인정보를 소중히 보호합니다."
-        current="개인정보처리방침"
+        current="개인정보 처리방침"
         imageSrc="/images/building.jpg"
       />
 
@@ -164,11 +164,11 @@ export default function Privacy() {
           <Reveal className="mb-14">
             <p className="text-gray-500 leading-relaxed">
               (주)우인산업(이하 &lsquo;회사&rsquo;)은 이용자의 개인정보를
-              중요시하며, 「개인정보보호법」 등 관련 법령을 준수하기 위하여
-              노력하고 있습니다. 회사는 개인정보처리방침을 통하여
+              중요시하며, 「개인정보 보호법」 등 관련 법령을 준수하기 위하여
+              노력하고 있습니다. 회사는 개인정보 처리방침을 통하여
               이용자가 제공하는 개인정보가 어떠한 목적과 방식으로 이용되고
               있으며, 개인정보 보호를 위해 어떠한 조치가 취해지고 있는지
-              알려드립니다.
+              알려 드립니다.
             </p>
             <p className="text-gray-400 text-sm mt-4">
               시행일자: 2026년 8월 25일

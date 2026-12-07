@@ -61,7 +61,7 @@ const testResults = [
   },
   {
     label: "하중",
-    value: "약 3t 균등하중",
+    value: "약 3톤 균등하중",
     desc: "솔라루프 강판 외관상 큰 변형 없음 확인",
   },
 ];

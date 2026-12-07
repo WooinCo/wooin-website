@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "협력사",
-  description: "우인산업의 협력기업 현황입니다.",
+  description: "우인산업의 협력 기업 현황입니다.",
 };
 
 type Partner = { name: string; group: string | null; logo: string; scale: number };
@@ -36,7 +36,7 @@ export default function Partners() {
       <PageBanner
         eyebrow="Partnership"
         title="협력사"
-        subtitle="상생의 파트너십으로 더 나은 건축 솔루션을 만들어갑니다."
+        subtitle="상생의 파트너십으로 더 나은 건축 솔루션을 만들어 갑니다."
         current="협력사"
         imageSrc="/images/building.jpg"
       />
@@ -52,7 +52,7 @@ export default function Partners() {
             </h2>
             <p className="text-gray-500 mt-6 max-w-2xl mx-auto leading-relaxed">
               우인산업은 단순한 협력을 넘어 <strong className="text-gray-800">상생</strong>의 관계를 추구합니다.
-              파트너사와 함께 기술을 나누고 신뢰를 쌓으며, 모두가 <strong className="text-gray-800">함께 성장하는 건축 생태계</strong>를 만들어갑니다.
+              파트너사와 함께 기술을 나누고 신뢰를 쌓으며, 모두가 <strong className="text-gray-800">함께 성장하는 건축 생태계</strong>를 만들어 갑니다.
             </p>
           </Reveal>
 

@@ -82,7 +82,7 @@ export default function ContactForm() {
     e.preventDefault();
 
     if (!agree) {
-      setAgreeError("개인정보 수집·이용에 동의해주세요.");
+      setAgreeError("개인정보 수집·이용에 동의해 주세요.");
       return;
     }
     setAgreeError("");
@@ -195,7 +195,7 @@ export default function ContactForm() {
           <input
             type="text"
             required
-            placeholder="이름을 입력해주세요"
+            placeholder="이름을 입력해 주세요"
             value={form.name}
             onChange={set("name")}
             className={inputClass}
@@ -223,7 +223,7 @@ export default function ContactForm() {
         </label>
         <input
           type="email"
-          placeholder="이메일을 입력해주세요"
+          placeholder="이메일을 입력해 주세요"
           value={form.email}
           onChange={set("email")}
           className={inputClass}
@@ -242,21 +242,21 @@ export default function ContactForm() {
             onChange={set("serviceType")}
             className={`${inputClass} bg-white`}
           >
-            <option value="">공사 종류를 선택해주세요</option>
+            <option value="">공사 종류를 선택해 주세요</option>
             <optgroup label="신축공사">
-              <option value="신축 - 판넬공사">판넬공사</option>
+              <option value="신축 - 패널공사">패널공사</option>
               <option value="신축 - 지붕공사">지붕공사</option>
               <option value="신축 - 강판공사">강판공사</option>
               <option value="신축 - 솔라루프">솔라루프</option>
             </optgroup>
             <optgroup label="증축·리모델링">
-              <option value="증축·리모델링 - 판넬공사">판넬공사</option>
+              <option value="증축·리모델링 - 패널공사">패널공사</option>
               <option value="증축·리모델링 - 지붕공사">지붕공사</option>
               <option value="증축·리모델링 - 강판공사">강판공사</option>
             </optgroup>
             <optgroup label="보수·개보수">
               <option value="보수 - 지붕 누수·방수">지붕 누수·방수</option>
-              <option value="보수 - 판넬 교체">판넬 교체</option>
+              <option value="보수 - 패널 교체">패널 교체</option>
               <option value="보수 - 강판·외벽 보수">강판·외벽 보수</option>
             </optgroup>
             <option value="기타">기타</option>
@@ -284,7 +284,7 @@ export default function ContactForm() {
         <textarea
           required
           rows={5}
-          placeholder="공사 규모, 시공 면적, 요청 사항 등을 자세히 입력해주세요"
+          placeholder="공사 규모, 시공 면적, 요청 사항 등을 자세히 입력해 주세요"
           value={form.message}
           onChange={set("message")}
           className={`${inputClass} resize-none`}
@@ -400,7 +400,7 @@ export default function ContactForm() {
               target="_blank"
               className="text-navy font-semibold underline underline-offset-2"
             >
-              개인정보처리방침
+              개인정보 처리방침
             </Link>
             에 따른 개인정보 수집·이용에 동의합니다.{" "}
             <span className="text-red-500">*</span>

@@ -13,10 +13,10 @@ export const metadata: Metadata = {
     template: "%s | (주)우인산업",
   },
   description:
-    "내일을 짓는 기술, 사람을 향한 우인(佑人). 판넬공사, 지붕공사, 강판공사 전문 기업. 경기도 평택 소재. 031-662-7890",
-  keywords: "우인산업, 판넬공사, 지붕공사, 강판공사, 평택 건설, 샌드위치 판넬, 강판공사",
+    "내일을 짓는 기술, 사람을 향한 우인(佑人). 패널공사, 지붕공사, 강판공사 전문 기업. 경기도 평택 소재. 031-662-7890",
+  keywords: "우인산업, 패널공사, 지붕공사, 강판공사, 평택 건설, 샌드위치 패널, 강판공사",
   openGraph: {
-    title: "(주)우인산업 | 판넬·지붕·강판공사 전문",
+    title: "(주)우인산업 | 패널·지붕·강판공사 전문",
     description:
       "내일을 짓는 기술, 사람을 향한 우인(佑人). 공장·창고·물류센터 신축부터 태양광 시공까지. ☎ 031-662-7890",
     url: "/",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "/images/hero-slide-1.jpg",
         width: 1920,
         height: 1080,
-        alt: "(주)우인산업 — 판넬·지붕·강판공사 전문",
+        alt: "(주)우인산업 — 패널·지붕·강판공사 전문",
       },
     ],
     locale: "ko_KR",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "(주)우인산업 | 판넬·지붕·강판공사 전문",
+    title: "(주)우인산업 | 패널·지붕·강판공사 전문",
     description:
       "내일을 짓는 기술, 사람을 향한 우인(佑人). 공장·창고·물류센터 신축부터 태양광까지.",
     images: ["/images/hero-slide-1.jpg"],

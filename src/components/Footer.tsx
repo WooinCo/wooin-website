@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <h3 className="text-xl md:text-2xl font-extrabold">
-              판넬·지붕·강판공사, 우인산업과 함께하세요
+              패널·지붕·강판공사, 우인산업과 함께하세요
             </h3>
             <p className="text-blue-200/70 text-sm mt-1.5">
               담당자가 직접 확인 후 무료로 견적을 안내해 드립니다.
@@ -127,7 +127,7 @@ export default function Footer() {
           </span>
           <span className="hidden sm:inline">|</span>
           <Link href="/privacy" className="hover:text-blue-100 transition-colors underline underline-offset-2">
-            개인정보처리방침
+            개인정보 처리방침
           </Link>
         </div>
       </div>

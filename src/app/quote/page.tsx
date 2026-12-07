@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "견적문의",
   description:
-    "(주)우인산업 온라인 견적문의. 판넬공사·지붕공사·강판공사 견적을 빠르게 문의하세요. 031-662-7890",
+    "(주)우인산업 온라인 견적 문의. 패널공사·지붕공사·강판공사 견적을 빠르게 문의하세요. 031-662-7890",
 };
 
 const contactInfo = [
