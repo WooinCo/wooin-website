@@ -101,7 +101,7 @@ export default function ContactForm() {
       setUploadPhase(files.length > 0 ? "upload" : "send");
       const uploadedFiles = await Promise.all(
         files.map(async (f) => {
-          const blob = await upload(f.name, f, {
+          const blob = await upload(`attachments/${f.name}`, f, {
             access: "private", // Blob 스토어가 Private로 생성됨 (생성 후 변경 불가)
             handleUploadUrl: "/api/blob-upload",
           });
@@ -114,7 +114,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, files: uploadedFiles, _hp: honeypot, _t: mountedAt.current }),
+        body: JSON.stringify({ ...form, files: uploadedFiles, _hp: honeypot, _elapsed: Date.now() - mountedAt.current }),
       });
 
       if (res.ok) {
