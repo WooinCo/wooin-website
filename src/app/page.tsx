@@ -3,7 +3,9 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
 import YouTubeLite from "@/components/YouTubeLite";
+import CountUp from "@/components/CountUp";
 import { youtubeVideos } from "@/lib/portfolio-data";
+import { partners } from "@/lib/partners";
 
 /* ── 사업분야 카드 ── */
 const services = [
@@ -70,6 +72,13 @@ const projectPreviews = [
   { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산" },
   { img: "/portfolio/ansung-solar.jpg", title: "안성 솔라루프", location: "경기 안성" },
   { img: "/portfolio/일진1.jpg", title: "완주 신축공사", location: "전북 완주" },
+];
+
+/* ── 실적 숫자 (모두 서류로 증명되는 값만) ── */
+const stats = [
+  { to: new Date().getFullYear() - 2014, unit: "년", label: "2014년 창업" },
+  { to: partners.length, unit: "곳", label: "협력 기업" },
+  { to: 3, unit: "종", label: "ISO 인증" },
 ];
 
 export default function Home() {
@@ -160,11 +169,28 @@ export default function Home() {
               OUR STRENGTH
             </p>
             <h2
-              className="font-black text-white tracking-tight leading-tight mb-14"
+              className="font-black text-white tracking-tight leading-tight mb-10"
               style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)" }}
             >
               현장을 아는 시공,<br />결과로 증명하는 신뢰
             </h2>
+          </Reveal>
+
+          <Reveal>
+            <dl className="grid grid-cols-3 divide-x divide-white/20 border-y border-white/20 py-7 md:py-8 mb-12 md:mb-14">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse px-3 md:px-10 first:pl-0">
+                  <dt className="text-white/75 text-xs md:text-sm mt-2 whitespace-nowrap">{s.label}</dt>
+                  <dd
+                    className="font-black text-white leading-none tracking-tight whitespace-nowrap"
+                    style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.3rem)" }}
+                  >
+                    <CountUp to={s.to} duration={1.6} />
+                    <span className="text-[0.5em] font-bold ml-0.5">{s.unit}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -176,6 +202,53 @@ export default function Home() {
                   </div>
                   <h3 className="font-black text-white text-base">{s.title}</h3>
                   <p className="text-white/55 text-sm leading-relaxed">{s.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          PARTNERS — 함께한 기업
+      ═══════════════════════════════════════ */}
+      <section className="py-20 md:py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
+          <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+            <div>
+              <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-5">
+                PARTNERS
+              </p>
+              <h2
+                className="font-black text-gray-900 tracking-tight leading-tight"
+                style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}
+              >
+                함께한 기업
+              </h2>
+            </div>
+            <Link
+              href="/partners"
+              className="self-start md:self-auto inline-flex items-center gap-2 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all"
+            >
+              전체 협력 기업 보기 →
+            </Link>
+          </Reveal>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-200 border border-gray-200">
+            {partners.slice(0, 8).map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.04}>
+                <div className="group h-28 md:h-32 bg-white flex flex-col items-center justify-center gap-2 px-4">
+                  <div className="h-11 flex items-center justify-center">
+                    <Image
+                      src={p.logo}
+                      alt={p.name}
+                      width={120}
+                      height={48}
+                      className="max-w-[110px] max-h-11 w-auto h-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition duration-300"
+                      style={{ transform: `scale(${p.scale})` }}
+                    />
+                  </div>
+                  {p.group && <p className="text-[11px] text-gray-500">{p.group}</p>}
                 </div>
               </Reveal>
             ))}
