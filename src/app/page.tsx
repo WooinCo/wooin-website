@@ -78,6 +78,7 @@ const projectPreviews = [
 /* ── 실적 숫자 (모두 서류로 증명되는 값만) ── */
 const stats = [
   { to: new Date().getFullYear() - 2014, unit: "년", label: "2014년 창업" },
+  { to: 78, unit: "건+", label: "시공 실적" },
   { to: partners.length, unit: "곳", label: "협력 기업" },
   { to: 3, unit: "종", label: "ISO 인증" },
 ];
@@ -178,9 +179,9 @@ export default function Home() {
           </Reveal>
 
           <Reveal>
-            <dl className="grid grid-cols-3 divide-x divide-white/20 border-y border-white/20 py-7 md:py-8 mb-12 md:mb-14">
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-white/20 border-y border-white/20 py-7 md:py-8">
               {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse px-3 md:px-10 first:pl-0">
+                <div key={s.label} className="flex flex-col-reverse md:px-10 md:first:pl-0">
                   <dt className="text-white/75 text-xs md:text-sm mt-2 whitespace-nowrap">{s.label}</dt>
                   <dd
                     className="font-black text-white leading-none tracking-tight whitespace-nowrap"
@@ -192,6 +193,7 @@ export default function Home() {
                 </div>
               ))}
             </dl>
+            <p className="text-white/70 text-[11px] mt-3 mb-12 md:mb-14">* 시공 실적은 지명원 등재 기준입니다.</p>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
