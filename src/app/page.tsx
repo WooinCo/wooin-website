@@ -3,7 +3,10 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
 import YouTubeLite from "@/components/YouTubeLite";
+import CountUp from "@/components/CountUp";
+import PartnerStrip from "@/components/PartnerStrip";
 import { youtubeVideos } from "@/lib/portfolio-data";
+import { partners } from "@/lib/partners";
 
 /* ── 사업분야 카드 ── */
 const services = [
@@ -70,6 +73,14 @@ const projectPreviews = [
   { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산" },
   { img: "/portfolio/ansung-solar.jpg", title: "안성 솔라루프", location: "경기 안성" },
   { img: "/portfolio/일진1.jpg", title: "완주 신축공사", location: "전북 완주" },
+];
+
+/* ── 실적 숫자 (모두 서류로 증명되는 값만) ── */
+const stats = [
+  { to: new Date().getFullYear() - 2014, unit: "년", label: "2014년 창업" },
+  { to: 78, unit: "건+", label: "시공 실적" },
+  { to: partners.length, unit: "곳", label: "협력 기업" },
+  { to: 3, unit: "종", label: "ISO 인증" },
 ];
 
 export default function Home() {
@@ -160,11 +171,29 @@ export default function Home() {
               OUR STRENGTH
             </p>
             <h2
-              className="font-black text-white tracking-tight leading-tight mb-14"
+              className="font-black text-white tracking-tight leading-tight mb-10"
               style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)" }}
             >
               현장을 아는 시공,<br />결과로 증명하는 신뢰
             </h2>
+          </Reveal>
+
+          <Reveal>
+            <dl className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-white/20 border-y border-white/20 py-7 md:py-8">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse md:px-10 md:first:pl-0">
+                  <dt className="text-white/75 text-xs md:text-sm mt-2 whitespace-nowrap">{s.label}</dt>
+                  <dd
+                    className="font-black text-white leading-none tracking-tight whitespace-nowrap"
+                    style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.3rem)" }}
+                  >
+                    <CountUp to={s.to} duration={1.6} />
+                    <span className="text-[0.5em] font-bold ml-0.5">{s.unit}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-white/70 text-[11px] mt-3 mb-12 md:mb-14">* 시공 실적은 지명원 등재 기준입니다.</p>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -182,6 +211,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════
+          PARTNERS — 함께한 기업 (한 줄 흐름 띠)
+      ═══════════════════════════════════════ */}
+      <PartnerStrip partners={partners} />
 
       {/* ═══════════════════════════════════════
           PROJECT — 시공실적
