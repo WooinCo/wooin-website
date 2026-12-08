@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
 import YouTubeLite from "@/components/YouTubeLite";
 import CountUp from "@/components/CountUp";
+import PartnerStrip from "@/components/PartnerStrip";
 import { youtubeVideos } from "@/lib/portfolio-data";
 import { partners } from "@/lib/partners";
 
@@ -210,51 +211,9 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════
-          PARTNERS — 함께한 기업
+          PARTNERS — 함께한 기업 (한 줄 흐름 띠)
       ═══════════════════════════════════════ */}
-      <section className="py-20 md:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
-          <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
-            <div>
-              <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-5">
-                PARTNERS
-              </p>
-              <h2
-                className="font-black text-gray-900 tracking-tight leading-tight"
-                style={{ fontSize: "clamp(1.7rem, 3vw, 2.8rem)" }}
-              >
-                함께한 기업
-              </h2>
-            </div>
-            <Link
-              href="/partners"
-              className="self-start md:self-auto inline-flex items-center gap-2 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all"
-            >
-              전체 협력 기업 보기 →
-            </Link>
-          </Reveal>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-200 border border-gray-200">
-            {partners.slice(0, 8).map((p, i) => (
-              <Reveal key={p.name} delay={i * 0.04}>
-                <div className="group h-28 md:h-32 bg-white flex flex-col items-center justify-center gap-2 px-4">
-                  <div className="h-11 flex items-center justify-center">
-                    <Image
-                      src={p.logo}
-                      alt={p.name}
-                      width={120}
-                      height={48}
-                      className="max-w-[110px] max-h-11 w-auto h-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition duration-300"
-                      style={{ transform: `scale(${p.scale})` }}
-                    />
-                  </div>
-                  {p.group && <p className="text-[11px] text-gray-500">{p.group}</p>}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PartnerStrip partners={partners} />
 
       {/* ═══════════════════════════════════════
           PROJECT — 시공실적
