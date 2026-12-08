@@ -2,9 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
-import CountUp from "@/components/CountUp";
 import YouTubeLite from "@/components/YouTubeLite";
-import { youtubeVideos, portfolioItems } from "@/lib/portfolio-data";
+import { youtubeVideos } from "@/lib/portfolio-data";
 
 /* ── 사업분야 카드 ── */
 const services = [
@@ -71,20 +70,6 @@ const projectPreviews = [
   { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산" },
   { img: "/portfolio/ansung-solar.jpg", title: "안성 솔라루프", location: "경기 안성" },
   { img: "/portfolio/일진1.jpg", title: "완주 신축공사", location: "전북 완주" },
-];
-
-/* ── 실적 숫자 ── */
-// 시공 지역은 포트폴리오에 공개된 현장 위치에서 세므로 사례를 추가하면 저절로 맞춰진다 (근거 없는 숫자를 쓰지 않기 위함)
-const regionCount = new Set(
-  portfolioItems.flatMap((p) =>
-    p.location ? [p.location.split(" ")[0].replace(/(특별자치시|특별자치도|광역시|특별시)$/, "")] : []
-  )
-).size;
-
-const stats = [
-  { to: new Date().getFullYear() - 2018, unit: "년", label: "2018년 창립" },
-  { to: regionCount, unit: "개 시·도", label: "시공 지역" },
-  { to: 3, unit: "종", label: "ISO 인증" },
 ];
 
 export default function Home() {
@@ -175,28 +160,11 @@ export default function Home() {
               OUR STRENGTH
             </p>
             <h2
-              className="font-black text-white tracking-tight leading-tight mb-10"
+              className="font-black text-white tracking-tight leading-tight mb-14"
               style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)" }}
             >
               현장을 아는 시공,<br />결과로 증명하는 신뢰
             </h2>
-          </Reveal>
-
-          <Reveal>
-            <dl className="grid grid-cols-3 divide-x divide-white/20 border-y border-white/20 py-7 md:py-8 mb-12 md:mb-14">
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse px-3 md:px-10 first:pl-0">
-                  <dt className="text-white/75 text-xs md:text-sm mt-2 whitespace-nowrap">{s.label}</dt>
-                  <dd
-                    className="font-black text-white leading-none tracking-tight whitespace-nowrap"
-                    style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.3rem)" }}
-                  >
-                    <CountUp to={s.to} duration={1.6} />
-                    <span className="text-[0.5em] font-bold ml-0.5">{s.unit}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
