@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import HeroSlider from "@/components/HeroSlider";
 import CountUp from "@/components/CountUp";
 import YouTubeLite from "@/components/YouTubeLite";
-import { youtubeVideos } from "@/lib/portfolio-data";
+import { youtubeVideos, portfolioItems } from "@/lib/portfolio-data";
 
 /* ── 사업분야 카드 ── */
 const services = [
@@ -74,9 +74,16 @@ const projectPreviews = [
 ];
 
 /* ── 실적 숫자 ── */
+// 시공 지역은 포트폴리오에 공개된 현장 위치에서 세므로 사례를 추가하면 저절로 맞춰진다 (근거 없는 숫자를 쓰지 않기 위함)
+const regionCount = new Set(
+  portfolioItems.flatMap((p) =>
+    p.location ? [p.location.split(" ")[0].replace(/(특별자치시|특별자치도|광역시|특별시)$/, "")] : []
+  )
+).size;
+
 const stats = [
-  { to: new Date().getFullYear() - 2008, unit: "년", label: "2008년 창업" },
-  { to: 500, unit: "건+", label: "누적 시공" },
+  { to: new Date().getFullYear() - 2018, unit: "년", label: "2018년 창립" },
+  { to: regionCount, unit: "개 시·도", label: "시공 지역" },
   { to: 3, unit: "종", label: "ISO 인증" },
 ];
 
@@ -168,11 +175,28 @@ export default function Home() {
               OUR STRENGTH
             </p>
             <h2
-              className="font-black text-white tracking-tight leading-tight mb-14"
+              className="font-black text-white tracking-tight leading-tight mb-10"
               style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)" }}
             >
               현장을 아는 시공,<br />결과로 증명하는 신뢰
             </h2>
+          </Reveal>
+
+          <Reveal>
+            <dl className="grid grid-cols-3 divide-x divide-white/20 border-y border-white/20 py-7 md:py-8 mb-12 md:mb-14">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col-reverse px-3 md:px-10 first:pl-0">
+                  <dt className="text-white/75 text-xs md:text-sm mt-2 whitespace-nowrap">{s.label}</dt>
+                  <dd
+                    className="font-black text-white leading-none tracking-tight whitespace-nowrap"
+                    style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.3rem)" }}
+                  >
+                    <CountUp to={s.to} duration={1.6} />
+                    <span className="text-[0.5em] font-bold ml-0.5">{s.unit}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -214,24 +238,9 @@ export default function Home() {
                 확인된 우인산업의 시공 사례입니다.
               </p>
 
-              <dl className="grid grid-cols-3 divide-x divide-gray-200 mt-9 pt-7 border-t border-gray-200">
-                {stats.map((s) => (
-                  <div key={s.label} className="flex flex-col-reverse px-3 first:pl-0 last:pr-0">
-                    <dt className="text-gray-500 text-xs mt-2 whitespace-nowrap">{s.label}</dt>
-                    <dd
-                      className="font-black text-navy leading-none tracking-tight whitespace-nowrap"
-                      style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.3rem)" }}
-                    >
-                      <CountUp to={s.to} duration={1.6} />
-                      <span className="text-[0.5em] font-bold ml-0.5">{s.unit}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 mt-9 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 mt-8 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all"
               >
                 전체 포트폴리오 보기 →
               </Link>
