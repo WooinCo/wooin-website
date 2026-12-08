@@ -8,9 +8,18 @@ export const metadata: Metadata = {
   title: "(주)우인산업 — 모든 채널 한눈에",
   description:
     "패널·지붕·강판공사 전문 (주)우인산업. 견적 문의·유튜브·인스타그램·블로그를 한 곳에서.",
+  // 페이지 openGraph는 레이아웃 값을 통째로 대체하므로 썸네일을 다시 넣고, og:url은 공유한 주소 그대로 열리도록 비운다
   openGraph: {
     title: "(주)우인산업 — 모든 채널 한눈에",
     description: "패널·지붕·강판공사 전문 (주)우인산업. 견적 문의·채널 바로가기.",
+    images: [
+      {
+        url: "/images/hero-slide-1.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "(주)우인산업 — 패널·지붕·강판공사 전문",
+      },
+    ],
   },
 };
 
