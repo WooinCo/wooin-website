@@ -67,11 +67,17 @@ const strengths = [
 
 /* ── 시공 사례 미리보기 ── */
 const projectPreviews = [
-  { img: "/portfolio/1.png",           title: "평택 신축공사",  location: "경기 평택", wide: true },
-  { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산", wide: false },
-  { img: "/portfolio/ansung-solar.jpg", title: "안성 솔라루프", location: "경기 안성", wide: false },
-  { img: "/portfolio/일진1.jpg",        title: "완주 신축공사", location: "전북 완주", wide: false },
-  { img: "/portfolio/ls-cosmetics.jpg", title: "인천 신축공사", location: "인천광역시", wide: false },
+  { img: "/portfolio/1.png", title: "평택 신축공사", location: "경기 평택" },
+  { img: "/portfolio/KakaoTalk_20260429_114026736.jpg", title: "서산 신축공사", location: "충남 서산" },
+  { img: "/portfolio/ansung-solar.jpg", title: "안성 솔라루프", location: "경기 안성" },
+  { img: "/portfolio/일진1.jpg", title: "완주 신축공사", location: "전북 완주" },
+];
+
+/* ── 실적 숫자 ── */
+const stats = [
+  { to: new Date().getFullYear() - 2008, unit: "년", label: "2008년 창업" },
+  { to: 500, unit: "건+", label: "누적 시공" },
+  { to: 3, unit: "종", label: "ISO 인증" },
 ];
 
 export default function Home() {
@@ -79,33 +85,6 @@ export default function Home() {
     <div>
 
       <HeroSlider />
-
-      {/* ═══════════════════════════════════════
-          STATS — 실적 숫자
-      ═══════════════════════════════════════ */}
-      <section className="bg-navy">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14 py-12 md:py-14">
-          <div className="grid grid-cols-3 divide-x divide-white/15">
-            {[
-              { to: new Date().getFullYear() - 2008, suffix: "년", label: "2008년 창업" },
-              { to: 500, suffix: "건+", label: "누적 시공" },
-              { to: 3, suffix: "종", label: "ISO 인증" },
-            ].map((stat, i) => (
-              <div key={stat.label} className="text-center px-2 md:px-10">
-                <p
-                  className="font-black text-white leading-none whitespace-nowrap"
-                  style={{ fontSize: "clamp(1.5rem, 6.5vw, 3.8rem)" }}
-                >
-                  <CountUp to={stat.to} suffix={stat.suffix} duration={1.6} />
-                </p>
-                <p className="text-white/70 text-xs md:text-sm mt-2 tracking-normal md:tracking-widest whitespace-nowrap uppercase font-bold">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ═══════════════════════════════════════
           WHAT WE DO — 사업분야
@@ -219,8 +198,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-14">
           <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-start">
 
-            {/* 왼쪽: 텍스트 */}
-            <Reveal className="md:w-[36%] shrink-0 md:pt-4">
+            {/* 왼쪽: 텍스트 + 실적 숫자 */}
+            <Reveal className="w-full md:w-[36%] shrink-0 md:pt-4">
               <p className="text-[0.6rem] font-black tracking-[0.3em] text-navy uppercase mb-5">
                 PROJECT
               </p>
@@ -234,37 +213,50 @@ export default function Home() {
                 다양한 산업 현장에서<br />
                 확인된 우인산업의 시공 사례입니다.
               </p>
+
+              <dl className="grid grid-cols-3 divide-x divide-gray-200 mt-9 pt-7 border-t border-gray-200">
+                {stats.map((s) => (
+                  <div key={s.label} className="flex flex-col-reverse px-3 first:pl-0 last:pr-0">
+                    <dt className="text-gray-500 text-xs mt-2 whitespace-nowrap">{s.label}</dt>
+                    <dd
+                      className="font-black text-navy leading-none tracking-tight whitespace-nowrap"
+                      style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.3rem)" }}
+                    >
+                      <CountUp to={s.to} duration={1.6} />
+                      <span className="text-[0.5em] font-bold ml-0.5">{s.unit}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 mt-8 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 mt-9 text-navy font-black text-sm border-b border-navy/40 hover:border-navy pb-0.5 hover:gap-3 transition-all"
               >
                 전체 포트폴리오 보기 →
               </Link>
             </Reveal>
 
-            {/* 오른쪽: 사진 그리드 */}
+            {/* 오른쪽: 사진 그리드 (2×2) */}
             <div className="flex-1 w-full grid grid-cols-2 gap-3">
               {projectPreviews.map((item, i) => (
-                <Reveal
-                  key={item.img}
-                  delay={i * 0.08}
-                  className={item.wide ? "col-span-2" : "col-span-1"}
-                >
+                <Reveal key={item.img} delay={i * 0.08}>
                   <Link
                     href="/portfolio"
                     className="group relative block overflow-hidden"
-                    style={{ aspectRatio: item.wide ? "16/7" : "4/3" }}
+                    style={{ aspectRatio: "4/3" }}
                   >
                     <Image
                       src={item.img}
                       alt=""
                       fill
                       className="object-cover group-hover:scale-[1.04] transition-transform duration-700"
-                      sizes="(max-width: 768px) 100vw, 35vw"
+                      sizes="(max-width: 768px) 50vw, 30vw"
                     />
-                    <div className="absolute inset-0 bg-navy-dark/0 group-hover:bg-navy-dark/40 transition-colors duration-400" />
-                    <div className="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <p className="text-white font-black text-xs">{item.title}</p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy-dark/20 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4">
+                      <p className="text-white font-black text-xs md:text-sm leading-tight">{item.title}</p>
+                      <p className="text-white/70 text-[11px] md:text-xs mt-0.5">{item.location}</p>
                     </div>
                   </Link>
                 </Reveal>
