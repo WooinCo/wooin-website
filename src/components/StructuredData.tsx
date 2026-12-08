@@ -16,7 +16,7 @@ export default function StructuredData() {
     telephone: "+82-31-662-7890",
     faxNumber: "+82-31-662-7891",
     email: "info@wooin-j.co.kr",
-    foundingDate: "2008",
+    foundingDate: "2018",
     address: {
       "@type": "PostalAddress",
       streetAddress: "목천로 74-28",

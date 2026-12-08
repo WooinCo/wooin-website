@@ -88,7 +88,7 @@ export default function Solar() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8">
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <span className="text-white/90 text-sm font-medium">
-                공장·물류창고 전문 시공업체 Since 2008
+                공장·물류창고 전문 시공업체 Since 2018
               </span>
             </div>
 
