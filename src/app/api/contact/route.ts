@@ -9,30 +9,30 @@ export const runtime = "nodejs";
 const TEST_FROM = "우인산업 홈페이지 <onboarding@resend.dev>";
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
-// Resend가 보내지 못할 때 네이버 메일 계정에서 그 계정 자신에게 보낸다. 계정·앱 비밀번호는 Vercel 환경변수에만 둔다.
-async function sendViaNaver(mail: { subject: string; html: string; replyTo?: string }): Promise<boolean> {
-  const user = process.env.NAVER_SMTP_USER;
-  const pass = process.env.NAVER_SMTP_PASS;
+// Resend가 보내지 못할 때 Gmail 계정으로 직접 보낸다. 계정·앱 비밀번호는 Vercel 환경변수에만 둔다.
+async function sendViaGmail(mail: { to: string[]; subject: string; html: string; replyTo?: string }): Promise<boolean> {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   if (!user || !pass) return false;
-  const port = Number(process.env.NAVER_SMTP_PORT || 465);
+  const port = Number(process.env.SMTP_PORT || 465);
   try {
     await nodemailer
       .createTransport({
-        host: process.env.NAVER_SMTP_HOST || "smtp.naver.com",
+        host: process.env.SMTP_HOST || "smtp.gmail.com",
         port,
         secure: port === 465,
         auth: { user, pass },
       })
       .sendMail({
         from: `"우인산업 홈페이지" <${user}>`,
-        to: user,
+        to: mail.to,
         ...(mail.replyTo ? { replyTo: mail.replyTo } : {}),
         subject: mail.subject,
         html: mail.html,
       });
     return true;
   } catch (err) {
-    console.error("Naver SMTP send failed:", err);
+    console.error("Gmail SMTP send failed:", err);
     return false;
   }
 }
@@ -48,7 +48,7 @@ async function sendReceipt(resend: Resend, from: string, to: string, serviceType
     const { error } = await resend.emails.send({
       from,
       to,
-      replyTo: "info@wooin-j.co.kr",
+      replyTo: "sseriza00@gmail.com",
       subject: "[우인산업] 견적 문의가 접수되었습니다",
       html: `
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:12px;color:#374151;">
@@ -223,7 +223,7 @@ export async function POST(request: NextRequest) {
     }
     const resend = new Resend(apiKey);
 
-    const toList = (process.env.EMAIL_TO || "info@wooin-j.co.kr")
+    const toList = (process.env.EMAIL_TO || "sseriza00@gmail.com")
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
@@ -292,13 +292,13 @@ export async function POST(request: NextRequest) {
 
     let { error } = await resend.emails.send(mail);
     const sentFromDomain = !error && !mail.from.includes("@resend.dev");
-    // 회사 도메인 미인증·요청 한도 초과 등으로 Resend가 못 보내면 네이버 메일로 담당자에게 직접 보낸다
+    // 회사 도메인 미인증·요청 한도 초과 등으로 Resend가 못 보내면 Gmail로 담당자에게 직접 보낸다
     if (error) {
-      console.error("Resend failed, trying Naver SMTP:", error);
+      console.error("Resend failed, trying Gmail SMTP:", error);
       const replyTo = "replyTo" in mail ? mail.replyTo : undefined;
-      if (await sendViaNaver({ subject: mail.subject, html: mail.html, replyTo })) error = null;
+      if (await sendViaGmail({ to: toList, subject: mail.subject, html: mail.html, replyTo })) error = null;
     }
-    // 네이버로도 못 보냈을 때(미설정·실패)만 마지막 수단으로 Resend 공용 시험 주소로 다시 보낸다
+    // Gmail로도 못 보냈을 때(미설정·실패)만 마지막 수단으로 Resend 공용 시험 주소로 다시 보낸다
     if (error?.name === "validation_error") {
       console.error("Resend rejected, retrying from test sender:", error);
       if (!mail.from.includes("@resend.dev")) {
