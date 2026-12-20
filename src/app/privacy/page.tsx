@@ -129,7 +129,7 @@ export default function Privacy() {
             개인정보 보호책임자: 대표이사 조안다
           </p>
           <p>전화번호: 031-662-7890</p>
-          <p>이메일: info@wooin-j.co.kr</p>
+          <p>이메일: sseriza00@gmail.com</p>
           <p className="mt-3 text-gray-500 text-xs">
             이용자는 회사의 서비스를 이용하며 발생한 모든 개인정보 관련 문의,
             불만처리 등을 위 연락처로 문의하실 수 있습니다.
@@ -173,7 +173,7 @@ export default function Privacy() {
               알려 드립니다.
             </p>
             <p className="text-gray-500 text-sm mt-4">
-              시행일자: 2026년 12월 7일
+              시행일자: 2026년 12월 20일
             </p>
           </Reveal>
 
@@ -195,6 +195,10 @@ export default function Privacy() {
               변경 이력
             </h2>
             <ul className="text-gray-600 text-sm leading-relaxed space-y-2">
+              <li>
+                <strong className="text-gray-800">2026년 12월 20일</strong> — 개인정보 보호책임자
+                연락처(이메일) 변경
+              </li>
               <li>
                 <strong className="text-gray-800">2026년 12월 7일</strong> — 이메일을
                 선택 항목으로 변경, 처리 위탁 업무에 &lsquo;견적 문의 내용
