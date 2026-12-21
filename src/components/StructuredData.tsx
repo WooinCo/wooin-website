@@ -15,7 +15,7 @@ export default function StructuredData() {
     image: `${SITE_URL}/images/hero-slide-1.jpg`,
     telephone: "+82-31-662-7890",
     faxNumber: "+82-31-662-7891",
-    email: "sseriza00@gmail.com",
+    email: "info@wooin-j.co.kr",
     foundingDate: "2018",
     address: {
       "@type": "PostalAddress",
